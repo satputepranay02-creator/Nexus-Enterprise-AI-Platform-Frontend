@@ -1,3 +1,4 @@
+// Backend calls to list, open, upload and delete documents.
 import { z } from 'zod'
 import type { HttpClient } from '../../../shared/api/client'
 import type { DocumentItem } from '../../../shared/types/workspace'
@@ -26,15 +27,15 @@ const kinds: Record<string, string> = {
 }
 const encode = encodeURIComponent
 
-function toItem(d: z.infer<typeof document>): DocumentItem {
+function toItem(raw: z.infer<typeof document>): DocumentItem {
   return {
-    id: d.id,
-    title: d.title,
-    kind: kinds[d.mime_type] || d.mime_type,
-    uploaded: d.created_at,
-    uploader: d.uploaded_by || undefined,
-    status: labels[d.status],
-    job: d.job_id || undefined,
+    id: raw.id,
+    title: raw.title,
+    kind: kinds[raw.mime_type] || raw.mime_type,
+    uploaded: raw.created_at,
+    uploader: raw.uploaded_by || undefined,
+    status: labels[raw.status],
+    job: raw.job_id || undefined,
   }
 }
 

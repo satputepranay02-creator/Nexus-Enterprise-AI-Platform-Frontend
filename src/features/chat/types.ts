@@ -1,3 +1,4 @@
+// Types for the chat state shared through ChatProvider.
 export interface Failure {
   text: string
   key: string

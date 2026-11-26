@@ -1,3 +1,4 @@
+// Checks the shape of a "source" (citation) that the backend sends with an answer.
 import { z } from 'zod'
 
 export const citationSchema = z.object({

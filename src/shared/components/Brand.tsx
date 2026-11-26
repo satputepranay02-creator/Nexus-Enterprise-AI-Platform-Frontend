@@ -1,3 +1,4 @@
+// The Nexus logo and name.
 export function Brand({ dark }: { dark?: boolean }) {
   return (
     <span

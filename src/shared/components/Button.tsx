@@ -1,3 +1,4 @@
+// The shared button and its style variants (default, primary, danger, icon).
 import type { ButtonHTMLAttributes } from 'react'
 
 const variants = {

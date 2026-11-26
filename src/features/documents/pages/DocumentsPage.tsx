@@ -1,3 +1,4 @@
+// The page listing all documents, with an Upload button.
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Upload, FolderOpen } from 'lucide-react'
@@ -17,8 +18,8 @@ export function DocumentsPage() {
   const docs = useQuery({
     queryKey: ['documents', identity.scope],
     queryFn: ({ signal }) => api.documents!(signal),
-    refetchInterval: (q) =>
-      q.state.data?.some(isProcessing) ? pollInterval(q.state.dataUpdateCount) : false,
+    refetchInterval: (query) =>
+      query.state.data?.some(isProcessing) ? pollInterval(query.state.dataUpdateCount) : false,
   })
   return (
     <Page>

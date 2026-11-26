@@ -1,3 +1,4 @@
+// The search page: a search box and the matching results.
 import { useState } from 'react'
 import { Search } from 'lucide-react'
 import { useWorkspace } from '../../../shared/auth/session'
@@ -39,10 +40,10 @@ export function SearchPage() {
         <section>
           <h2>{results.data?.length || 0} results</h2>
           {results.data?.length ? (
-            results.data.map((r, i) => (
+            results.data.map((result, index) => (
               <SearchResultCard
-                key={r.chunk_id + i}
-                result={r}
+                key={result.chunk_id + index}
+                result={result}
                 canOpen={can(identity, 'documents')}
               />
             ))

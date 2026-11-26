@@ -1,3 +1,4 @@
+// One approval request, with Approve / Reject buttons and a confirm popup.
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
@@ -23,20 +24,20 @@ export function ApprovalDetails({ id }: { id: string }) {
   const [choice, setChoice] = useState<{ item: Approval; approved: boolean } | null>(null)
   const key = ['approval', identity.scope, id]
   const item = useQuery({ queryKey: key, queryFn: ({ signal }) => api.approval!(id, signal) })
-  const a = item.data
+  const approval = item.data
   useEffect(() => {
-    if (a?.status !== 'Pending') return
+    if (approval?.status !== 'Pending') return
     const timer = setTimeout(
       () => {
         setChoice(null)
         void cache.invalidateQueries({ queryKey: ['approval', identity.scope, id] })
       },
-      Math.max(0, Date.parse(a.expires) - Date.now()) + 10,
+      Math.max(0, Date.parse(approval.expires) - Date.now()) + 10,
     )
     return () => clearTimeout(timer)
-  }, [a, id, identity.scope, cache])
+  }, [approval, id, identity.scope, cache])
   const decision = useMutation({
-    mutationFn: (v: NonNullable<typeof choice>) => api.decide!(v.item, v.approved),
+    mutationFn: (selected: NonNullable<typeof choice>) => api.decide!(selected.item, selected.approved),
     onSettled: () => {
       setChoice(null)
       void cache.invalidateQueries({ queryKey: key })
@@ -53,31 +54,31 @@ export function ApprovalDetails({ id }: { id: string }) {
       ) : item.isError ? (
         <ErrorState error={item.error} />
       ) : (
-        a && (
+        approval && (
           <>
-            <PageTitle kicker="APPROVAL REQUEST" title={a.operation} description={a.reason} />
+            <PageTitle kicker="APPROVAL REQUEST" title={approval.operation} description={approval.reason} />
             <div className={detailPanel}>
               <dl className={detailList}>
                 {Object.entries({
-                  Target: a.target,
-                  Requester: a.creator,
-                  Expires: when(a.expires),
-                  Status: a.status,
-                }).map(([k, v]) => (
-                  <div className="contents" key={k}>
-                    <dt>{k}</dt>
-                    <dd>{v}</dd>
+                  Target: approval.target,
+                  Requester: approval.creator,
+                  Expires: when(approval.expires),
+                  Status: approval.status,
+                }).map(([label, value]) => (
+                  <div className="contents" key={label}>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
                   </div>
                 ))}
               </dl>
               <h2>Operation parameters</h2>
-              <pre className={codeBlock}>{JSON.stringify(a.parameters, null, 2)}</pre>
-              {a.status === 'Pending' && Date.parse(a.expires) > Date.now() && (
+              <pre className={codeBlock}>{JSON.stringify(approval.parameters, null, 2)}</pre>
+              {approval.status === 'Pending' && Date.parse(approval.expires) > Date.now() && (
                 <DialogActions>
-                  <Button onClick={() => setChoice({ item: a, approved: false })}>Reject</Button>
+                  <Button onClick={() => setChoice({ item: approval, approved: false })}>Reject</Button>
                   <Button
                     variant="primary"
-                    onClick={() => setChoice({ item: a, approved: true })}
+                    onClick={() => setChoice({ item: approval, approved: true })}
                   >
                     Approve
                   </Button>

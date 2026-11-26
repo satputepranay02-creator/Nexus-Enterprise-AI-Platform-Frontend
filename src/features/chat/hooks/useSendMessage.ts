@@ -1,3 +1,4 @@
+// Lets any component read chat state (drafts, errors, sending) from ChatProvider.
 import { createContext, useContext } from 'react'
 import type { ChatState } from '../types'
 

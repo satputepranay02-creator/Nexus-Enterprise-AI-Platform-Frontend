@@ -1,3 +1,4 @@
+// One chat message: who sent it, when, the text, and its sources.
 import type { ReactNode } from 'react'
 import { Sparkles } from 'lucide-react'
 import { useWorkspace } from '../../../shared/auth/session'

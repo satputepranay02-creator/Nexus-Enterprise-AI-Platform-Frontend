@@ -1,3 +1,4 @@
+// One search result: document title and matching text.
 import { Link } from 'react-router-dom'
 import { FileText } from 'lucide-react'
 import type { SearchCard } from '../../../shared/api/generated/openapi'

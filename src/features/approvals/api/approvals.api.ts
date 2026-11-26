@@ -1,3 +1,4 @@
+// Backend calls to list approval requests, open one, and approve or reject it.
 import { z } from 'zod'
 import type { HttpClient } from '../../../shared/api/client'
 import type { ApprovalDecisionRequest } from '../../../shared/api/generated/openapi'
@@ -23,17 +24,17 @@ const labels = {
 } as const
 const encode = encodeURIComponent
 
-function toItem(a: z.infer<typeof approval>): Approval {
+function toItem(raw: z.infer<typeof approval>): Approval {
   return {
-    id: a.id,
-    operation: a.operation,
-    target: a.target,
-    creator: a.requested_by,
-    reason: a.reason,
-    parameters: a.arguments,
-    fingerprint: a.arguments_fingerprint,
-    expires: a.expires_at,
-    status: labels[a.status],
+    id: raw.id,
+    operation: raw.operation,
+    target: raw.target,
+    creator: raw.requested_by,
+    reason: raw.reason,
+    parameters: raw.arguments,
+    fingerprint: raw.arguments_fingerprint,
+    expires: raw.expires_at,
+    status: labels[raw.status],
   }
 }
 

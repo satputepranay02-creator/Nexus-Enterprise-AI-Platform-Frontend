@@ -1,3 +1,4 @@
+// Page frame, page title, and shared Tailwind class names used across pages.
 import type { ReactNode } from 'react'
 
 export function Page({ children, chat }: { children: ReactNode; chat?: boolean }) {

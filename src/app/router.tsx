@@ -1,3 +1,4 @@
+// Maps each URL to a page, and blocks pages the user isn't signed in for or isn't allowed to see.
 import type { ReactNode } from 'react'
 import { Link, Navigate, Route, Routes } from 'react-router-dom'
 import type { Capability } from '../shared/types/workspace'

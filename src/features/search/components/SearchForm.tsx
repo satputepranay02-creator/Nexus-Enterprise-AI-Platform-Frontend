@@ -1,3 +1,4 @@
+// The search box.
 import { useState } from 'react'
 import { Search } from 'lucide-react'
 import { Button } from '../../../shared/components/Button'
@@ -7,8 +8,8 @@ export function SearchForm({ onSearch }: { onSearch: (query: string) => void }) 
   return (
     <form
       className="flex items-center gap-3 rounded-xl border border-line bg-white py-[9px] pr-2.5 pl-[17px]"
-      onSubmit={(e) => {
-        e.preventDefault()
+      onSubmit={(event) => {
+        event.preventDefault()
         onSearch(draft.trim())
       }}
     >
@@ -19,7 +20,7 @@ export function SearchForm({ onSearch }: { onSearch: (query: string) => void }) 
         placeholder="Search documents by keyword…"
         maxLength={8000}
         value={draft}
-        onChange={(e) => setDraft(e.target.value)}
+        onChange={(event) => setDraft(event.target.value)}
       />
       <Button variant="primary" type="submit" disabled={!draft.trim()}>
         Search

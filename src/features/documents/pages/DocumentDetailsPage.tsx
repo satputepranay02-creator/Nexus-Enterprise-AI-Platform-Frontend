@@ -1,3 +1,4 @@
+// The page for one document: its details, processing status, and a Delete button.
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
@@ -18,11 +19,11 @@ export function DocumentDetailsPage() {
   const navigate = useNavigate()
   const [confirm, setConfirm] = useState(false)
   const key = ['document', identity.scope, id]
-  const doc = useQuery({
+  const documentQuery = useQuery({
     queryKey: key,
     queryFn: ({ signal }) => api.document!(id, signal),
-    refetchInterval: (q) =>
-      q.state.data && isProcessing(q.state.data) ? pollInterval(q.state.dataUpdateCount) : false,
+    refetchInterval: (query) =>
+      query.state.data && isProcessing(query.state.data) ? pollInterval(query.state.dataUpdateCount) : false,
   })
   const remove = useMutation({
     mutationFn: () => api.removeDocument!(id),
@@ -33,51 +34,51 @@ export function DocumentDetailsPage() {
       navigate('/documents', { replace: true })
     },
   })
-  const d = doc.data
+  const doc = documentQuery.data
   return (
     <Page>
       <Link className={backLink} to="/documents">
         Documents
       </Link>
-      {doc.isPending ? (
+      {documentQuery.isPending ? (
         <LoadingState />
-      ) : doc.isError ? (
-        <ErrorState error={doc.error} />
+      ) : documentQuery.isError ? (
+        <ErrorState error={documentQuery.error} />
       ) : (
-        d && (
+        doc && (
           <>
             <PageTitle
               kicker="DOCUMENT DETAILS"
-              title={d.title}
-              description={d.kind + ' document'}
+              title={doc.title}
+              description={doc.kind + ' document'}
             />
             <div className={detailPanel}>
               <dl className={detailList}>
                 <dt>Processing status</dt>
                 <dd aria-live="polite">
-                  <IngestionStatus status={d.status} />
+                  <IngestionStatus status={doc.status} />
                 </dd>
-                {d.uploader && (
+                {doc.uploader && (
                   <>
                     <dt>Uploaded by</dt>
-                    <dd>{d.uploader}</dd>
+                    <dd>{doc.uploader}</dd>
                   </>
                 )}
                 <dt>Upload time</dt>
-                <dd>{when(d.uploaded)}</dd>
+                <dd>{when(doc.uploaded)}</dd>
                 <dt>Document ID</dt>
-                <dd>{d.id}</dd>
-                {d.job && (
+                <dd>{doc.id}</dd>
+                {doc.job && (
                   <>
                     <dt>Ingestion job</dt>
-                    <dd>{d.job}</dd>
+                    <dd>{doc.job}</dd>
                   </>
                 )}
               </dl>
-              {d.excerpt && d.status === 'Ready' && (
+              {doc.excerpt && doc.status === 'Ready' && (
                 <>
                   <h2>Source excerpt</h2>
-                  <p className="mt-[11px] text-muted">{d.excerpt}</p>
+                  <p className="mt-[11px] text-muted">{doc.excerpt}</p>
                 </>
               )}
               <Button className="mt-[11px]" onClick={() => setConfirm(true)}>
@@ -95,7 +96,7 @@ export function DocumentDetailsPage() {
             if (!remove.isPending) setConfirm(false)
           }}
         >
-          <p>Remove {d?.title} from the workspace and search results?</p>
+          <p>Remove {doc?.title} from the workspace and search results?</p>
           {remove.isError && <ErrorState error={remove.error} />}
           <DialogActions>
             <Button disabled={remove.isPending} onClick={() => setConfirm(false)}>

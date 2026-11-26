@@ -1,3 +1,4 @@
+// Keeps track of who is signed in and shares login/logout with the whole app.
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
@@ -6,7 +7,8 @@ import { SessionContext, isDemo, type Session } from './session'
 import type { Identity, Workspace } from '../types/workspace'
 import { routeMissing } from '../api/errors'
 
-// The app layer supplies the workspaces so shared code never imports features.
+// `live` and `demo` build the Workspace (the object pages use to load and save data).
+// They are passed in from app/providers.tsx so this shared file never imports feature code.
 export function AuthProvider({
   children,
   live,
@@ -16,16 +18,18 @@ export function AuthProvider({
   live: (token: string, expired: () => void) => Workspace
   demo: () => Promise<Workspace>
 }) {
-  const [session, set] = useState<Session | null>(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
+  const [session, setSession] = useState<Session | null>(null) // null = signed out
+  const [loading, setLoading] = useState(true) // true while sign-in is being checked
+  const [error, setError] = useState('') // message shown on the login page
   const cache = useQueryClient()
   const navigate = useNavigate()
+  // useCallback keeps the same function between renders, so effects that use it don't re-run.
   const logout = useCallback(() => {
+    // Demo mode remembers "signed out" for this tab so a reload doesn't sign back in.
     if (isDemo) sessionStorage.setItem('nexus.demo.signed-out', '1')
     else void endLogin().catch(() => undefined)
-    set(null)
-    cache.clear()
+    setSession(null)
+    cache.clear() // forget all loaded data so the next user can't see it
     setError('')
     navigate('/login', { replace: true })
   }, [cache, navigate])
@@ -33,14 +37,17 @@ export function AuthProvider({
     logout()
     setError('Your session expired. Sign in to continue.')
   }, [logout])
+  // Runs once when the app opens: decide whether the user is already signed in.
   useEffect(() => {
-    let active = true
+    // Set to false if this component goes away, so we don't update state after that.
+    let isMounted = true
     async function init() {
       try {
+        // Demo mode: sign in automatically unless the user signed out earlier.
         if (isDemo && !sessionStorage.getItem('nexus.demo.signed-out')) {
           const api = await demo()
-          if (active)
-            set({
+          if (isMounted)
+            setSession({
               identity: {
                 scope: 'demo',
                 demo: true,
@@ -50,36 +57,42 @@ export function AuthProvider({
               api,
             })
         } else if (!isDemo && location.pathname === '/auth/callback') {
+          // Real mode: the login provider just sent the user back here. Finish sign-in,
+          // build the live Workspace, ask the backend what the user may access, then
+          // go to the page they wanted. (On any other URL the user starts signed out.)
           window.history.replaceState(null, '', '/auth/callback')
           const result = await finishLogin()
           const api = live(result.token, expire)
           const identity = await withCapabilities(result.identity, api)
-          if (active) {
+          if (isMounted) {
             cache.clear()
-            set({ identity, api, expires: result.expires })
+            setSession({ identity, api, expires: result.expires })
             navigate(result.returnTo, { replace: true })
           }
         }
       } catch {
-        if (active) {
+        if (isMounted) {
           setError('Sign-in could not be completed. Start a new sign-in attempt.')
           navigate('/login', { replace: true })
         }
       } finally {
-        if (active) setLoading(false)
+        if (isMounted) setLoading(false)
       }
     }
     void init()
     return () => {
-      active = false
+      isMounted = false
     }
     // Bootstrap only once. Route transitions must preserve the active session.
   }, [])
+  // Sign the user out when their token expires. A timer handles it if the tab is open;
+  // the focus check catches it if the computer was asleep and the timer was late.
   useEffect(() => {
     if (!session?.expires) return
     const check = () => {
       if (Date.now() >= session.expires!) expire()
     }
+    // 2147483647 ms (~24 days) is the longest delay setTimeout allows.
     const timer = setTimeout(check, Math.min(session.expires - Date.now(), 2147483647))
     window.addEventListener('focus', check)
     return () => {
@@ -87,6 +100,8 @@ export function AuthProvider({
       window.removeEventListener('focus', check)
     }
   }, [session, expire])
+  // Called by the Sign in button. Demo mode signs in right away; real mode redirects
+  // to the login provider, which later returns to /auth/callback (handled above).
   async function login(path: string) {
     setError('')
     setLoading(true)
@@ -95,7 +110,7 @@ export function AuthProvider({
         sessionStorage.removeItem('nexus.demo.signed-out')
         const api = await demo()
         cache.clear()
-        set({
+        setSession({
           identity: {
             scope: 'demo',
             demo: true,
@@ -126,8 +141,8 @@ async function withCapabilities(identity: Identity, api: Workspace): Promise<Ide
   try {
     const me = await api.me?.()
     return me ? { ...identity, name: me.name || identity.name, capabilities: me.capabilities } : identity
-  } catch (e) {
-    if (routeMissing(e)) return identity
-    throw e
+  } catch (error) {
+    if (routeMissing(error)) return identity
+    throw error
   }
 }

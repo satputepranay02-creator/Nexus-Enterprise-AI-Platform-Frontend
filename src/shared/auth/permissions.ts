@@ -1,3 +1,4 @@
+// Loads which features the user may use (search, documents, approvals) and checks them.
 import { z } from 'zod'
 import type { HttpClient } from '../api/client'
 import type { Capability, Identity, Me } from '../types/workspace'
@@ -10,7 +11,7 @@ export async function getMe(request: HttpClient, signal?: AbortSignal): Promise<
   const result = me.parse(await request('me', 'me.read', { signal }))
   return {
     name: result.display_name || undefined,
-    capabilities: known.filter((c) => result.capabilities.includes(c)),
+    capabilities: known.filter((capability) => result.capabilities.includes(capability)),
   }
 }
 

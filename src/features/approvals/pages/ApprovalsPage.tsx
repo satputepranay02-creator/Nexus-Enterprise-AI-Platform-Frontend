@@ -1,3 +1,4 @@
+// The page listing approval requests.
 import { Link } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { ShieldCheck, ChevronRight } from 'lucide-react'
@@ -34,19 +35,19 @@ export function ApprovalsPage() {
         <ErrorState error={items.error} />
       ) : (
         <div className={listPanel}>
-          {items.data.map((a) => (
-            <Link className={recordClass} to={'/approvals/' + encodeURIComponent(a.id)} key={a.id}>
+          {items.data.map((approval) => (
+            <Link className={recordClass} to={'/approvals/' + encodeURIComponent(approval.id)} key={approval.id}>
               <span className={recordIcon}>
                 <ShieldCheck size={19} />
               </span>
               <strong className={recordTitle}>
-                {a.operation}
+                {approval.operation}
                 <small className="font-normal">
-                  {a.target} · {a.creator}
+                  {approval.target} · {approval.creator}
                 </small>
               </strong>
               <span className="inline-flex rounded-[20px] bg-[#e9eddf] px-[9px] py-[3px] text-[0.82rem] font-semibold text-[#54634b]">
-                {a.status}
+                {approval.status}
               </span>
               <ChevronRight size={15} />
             </Link>

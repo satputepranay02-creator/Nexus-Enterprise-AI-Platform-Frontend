@@ -1,3 +1,4 @@
+// Red error boxes shown when something fails.
 import type { ReactNode } from 'react'
 import { AlertCircle } from 'lucide-react'
 import { ApiError, problem } from '../api/errors'

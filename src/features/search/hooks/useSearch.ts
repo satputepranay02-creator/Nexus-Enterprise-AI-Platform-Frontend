@@ -1,3 +1,4 @@
+// Runs a document search and caches the results.
 import { useQuery } from '@tanstack/react-query'
 import { useWorkspace } from '../../../shared/auth/session'
 

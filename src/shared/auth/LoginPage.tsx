@@ -1,3 +1,4 @@
+// The sign-in page.
 import { Navigate, useLocation } from 'react-router-dom'
 import { isDemo, useAuth } from './session'
 import { loginConfigured, safeReturn } from './auth'

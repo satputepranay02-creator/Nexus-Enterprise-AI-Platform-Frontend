@@ -1,3 +1,4 @@
+// The chat page: a welcome screen for a new chat, or the messages of an existing one.
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
@@ -104,7 +105,7 @@ function ChatView({ id }: { id: string }) {
             <div>
               <span className={overline + ' text-[#5e7852]'}>CONVERSATION</span>
               <h1 className="mt-[0.4rem] mb-[0.6rem] text-[clamp(1.5rem,2.3vw,2.25rem)] [overflow-wrap:anywhere]">
-                {history.data?.find((c) => c.id === id)?.title || 'Conversation'}
+                {history.data?.find((chat) => chat.id === id)?.title || 'Conversation'}
               </h1>
             </div>
             {api.removeConversation && available && (
@@ -160,28 +161,28 @@ function ChatView({ id }: { id: string }) {
               <h2>Suggested prompts</h2>
             </div>
             <div className="grid grid-cols-3 gap-[13px] max-sm:grid-cols-1 max-sm:gap-[9px]">
-              {prompts.map((p, i) => {
-                const Icon = [BookOpen, Layers, Compass][i]
+              {prompts.map((prompt, index) => {
+                const Icon = [BookOpen, Layers, Compass][index]
                 return (
                   <button
                     className={promptCard}
                     disabled={pending}
-                    key={p.title}
-                    onClick={() => suggest(p.text)}
+                    key={prompt.title}
+                    onClick={() => suggest(prompt.text)}
                   >
                     <span
                       className={
                         'mb-1.5 inline-flex size-8 items-center justify-center rounded-lg max-sm:row-span-2 max-sm:m-0 max-sm:self-center ' +
-                        promptTones[i]
+                        promptTones[index]
                       }
                     >
                       <Icon size={18} />
                     </span>
                     <strong className="text-[0.98rem] tracking-[-0.02em] max-sm:col-start-2">
-                      {p.title}
+                      {prompt.title}
                     </strong>
                     <span className="text-sm leading-[1.45] font-normal text-muted max-sm:col-start-2 max-sm:text-[0.82rem]">
-                      {p.text}
+                      {prompt.text}
                     </span>
                   </button>
                 )

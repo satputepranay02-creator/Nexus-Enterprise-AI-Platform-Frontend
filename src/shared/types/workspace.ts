@@ -1,3 +1,4 @@
+// The main data shapes (user, chat, document, approval) and the Workspace interface every backend must follow.
 import type { ChatResponse, MessageResponse, SearchCard } from '../api/generated/openapi'
 export type Capability = 'search' | 'documents' | 'approvals'
 export interface Identity {

@@ -1,3 +1,4 @@
+// Holds chat state shared by every chat page and sends messages to the backend.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'

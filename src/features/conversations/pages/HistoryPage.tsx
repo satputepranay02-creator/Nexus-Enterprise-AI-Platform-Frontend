@@ -1,3 +1,4 @@
+// The page listing all past conversations.
 import { useConversations } from '../hooks/useConversations'
 import { ConversationRows } from '../components/ConversationRows'
 import { Page, PageTitle } from '../../../shared/components/Page'

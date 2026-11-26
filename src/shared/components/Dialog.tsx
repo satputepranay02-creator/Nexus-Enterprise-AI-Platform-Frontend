@@ -1,3 +1,4 @@
+// A popup window (modal) with a title and close button.
 import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { X } from 'lucide-react'
 import { Button } from './Button'
@@ -17,11 +18,11 @@ export function Dialog({
   const ref = useRef<HTMLDialogElement>(null)
   const id = useId()
   useEffect(() => {
-    const el = ref.current!
+    const dialog = ref.current!
     const opener = document.activeElement
-    el.showModal()
+    dialog.showModal()
     return () => {
-      el.close()
+      dialog.close()
       if (opener instanceof HTMLElement && opener.isConnected) opener.focus()
     }
   }, [])
@@ -30,8 +31,8 @@ export function Dialog({
       ref={ref}
       aria-labelledby={id}
       className={dialogBox}
-      onCancel={(e) => {
-        e.preventDefault()
+      onCancel={(event) => {
+        event.preventDefault()
         onClose()
       }}
     >

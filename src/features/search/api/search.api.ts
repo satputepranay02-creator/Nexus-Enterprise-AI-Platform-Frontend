@@ -1,3 +1,4 @@
+// Backend call to search documents.
 import { z } from 'zod'
 import type { HttpClient } from '../../../shared/api/client'
 import type { SearchCard } from '../../../shared/api/generated/openapi'

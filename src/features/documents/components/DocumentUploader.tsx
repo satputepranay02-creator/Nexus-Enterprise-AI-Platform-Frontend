@@ -1,3 +1,4 @@
+// The upload popup: drag a file in or pick one, then upload it.
 import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
@@ -18,18 +19,18 @@ export function DocumentUploader({ close }: { close: () => void }) {
   const [hover, setHover] = useState(false)
   const input = useRef<HTMLInputElement>(null)
   const mutation = useMutation({
-    mutationFn: (f: File) => api.upload!(f),
-    onSuccess: (d) => {
+    mutationFn: (chosen: File) => api.upload!(chosen),
+    onSuccess: (uploaded) => {
       void cache.invalidateQueries({ queryKey: ['documents', identity.scope] })
       close()
-      navigate('/documents/' + encodeURIComponent(d.id))
+      navigate('/documents/' + encodeURIComponent(uploaded.id))
     },
   })
-  function select(f?: File) {
-    if (!f) return
-    const issue = validateFile(f)
+  function select(chosen?: File) {
+    if (!chosen) return
+    const issue = validateFile(chosen)
     setError(issue)
-    setFile(issue ? null : f)
+    setFile(issue ? null : chosen)
   }
   return (
     <Dialog
@@ -44,15 +45,15 @@ export function DocumentUploader({ close }: { close: () => void }) {
           'grid place-items-center gap-2.5 rounded-[10px] border border-dashed border-[#93ac86] px-3.5 py-[26px] ' +
           (hover ? 'bg-[#e6f4d6]' : 'bg-[#f5f8f1]')
         }
-        onDragOver={(e) => {
-          e.preventDefault()
+        onDragOver={(event) => {
+          event.preventDefault()
           setHover(true)
         }}
         onDragLeave={() => setHover(false)}
-        onDrop={(e) => {
-          e.preventDefault()
+        onDrop={(event) => {
+          event.preventDefault()
           setHover(false)
-          if (!mutation.isPending) select(e.dataTransfer.files[0])
+          if (!mutation.isPending) select(event.dataTransfer.files[0])
         }}
       >
         <Upload />
@@ -68,7 +69,7 @@ export function DocumentUploader({ close }: { close: () => void }) {
           hidden
           type="file"
           accept=".pdf,.docx,.txt"
-          onChange={(e) => select(e.target.files?.[0])}
+          onChange={(event) => select(event.target.files?.[0])}
         />
       </div>
       {error && <p role="alert">{error}</p>}

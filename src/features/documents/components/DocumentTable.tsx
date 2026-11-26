@@ -1,3 +1,4 @@
+// The table of documents.
 import { Link } from 'react-router-dom'
 import { ChevronRight, FileText } from 'lucide-react'
 import type { DocumentItem } from '../../../shared/types/workspace'
@@ -24,28 +25,28 @@ export function DocumentTable({ items }: { items: DocumentItem[] }) {
           </tr>
         </thead>
         <tbody className="text-[0.9rem] [&_td]:border-t [&_td]:border-line">
-          {items.map((d) => (
-            <tr key={d.id}>
+          {items.map((doc) => (
+            <tr key={doc.id}>
               <td className={cell}>
                 <Link
                   className="flex items-center gap-3 font-semibold text-ink hover:underline max-sm:gap-[7px]"
-                  to={'/documents/' + encodeURIComponent(d.id)}
+                  to={'/documents/' + encodeURIComponent(doc.id)}
                 >
                   <span className={recordIcon}>
                     <FileText size={18} />
                   </span>
                   <span>
-                    {d.title}
+                    {doc.title}
                     <small className="font-normal">
-                      {d.kind}
-                      {d.uploader && ' · ' + d.uploader}
+                      {doc.kind}
+                      {doc.uploader && ' · ' + doc.uploader}
                     </small>
                   </span>
                 </Link>
               </td>
-              <td className={cell + optional}>{when(d.uploaded)}</td>
+              <td className={cell + optional}>{when(doc.uploaded)}</td>
               <td className={cell}>
-                <IngestionStatus status={d.status} />
+                <IngestionStatus status={doc.status} />
               </td>
               <td className={cell + optional}>
                 <ChevronRight size={15} />

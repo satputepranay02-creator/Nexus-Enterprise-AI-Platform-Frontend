@@ -1,3 +1,4 @@
+// The frame around every signed-in page: sidebar menu, top bar, help and account dialogs.
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import {
@@ -59,7 +60,7 @@ export function AppLayout() {
   const { identity } = useWorkspace()
   const { logout } = useAuth()
   const chat = useSendMessage()
-  const loc = useLocation()
+  const location = useLocation()
   const navigate = useNavigate()
   const [mobile, setMobile] = useState(false)
   const [help, setHelp] = useState(false)
@@ -67,14 +68,14 @@ export function AppLayout() {
   const mobileRef = useRef<HTMLDialogElement>(null)
   const main = useRef<HTMLElement>(null)
   const current =
-    links.find((l) => loc.pathname === l.path || loc.pathname.startsWith(l.path + '/'))?.label ||
-    (loc.pathname === '/history' ? 'Conversation history' : 'Workspace')
+    links.find((link) => location.pathname === link.path || location.pathname.startsWith(link.path + '/'))?.label ||
+    (location.pathname === '/history' ? 'Conversation history' : 'Workspace')
   useEffect(() => {
     document.title = current + ' · Nexus'
     const start = performance.now()
     const frame = requestAnimationFrame(() =>
       metric(
-        'navigation.' + (links.find((l) => l.label === current)?.path.slice(1) || 'other'),
+        'navigation.' + (links.find((link) => link.label === current)?.path.slice(1) || 'other'),
         200,
         performance.now() - start,
       ),
@@ -82,7 +83,7 @@ export function AppLayout() {
     main.current?.focus({ preventScroll: true })
     window.scrollTo(0, 0)
     return () => cancelAnimationFrame(frame)
-  }, [current, loc.pathname])
+  }, [current, location.pathname])
   useEffect(() => {
     if (mobile) {
       mobileRef.current?.showModal()
@@ -125,8 +126,8 @@ export function AppLayout() {
           <p className={overline + ' mx-2.5 mt-[30px] mb-3 text-[#a2b09f]'}>WORKSPACE</p>
           <nav aria-label="Workspace navigation">
             {links
-              .filter((l) => !('cap' in l) || can(identity, l.cap))
-              .map((l) => (
+              .filter((link) => !('cap' in link) || can(identity, link.cap))
+              .map((link) => (
                 <NavLink
                   className={({ isActive }) =>
                     'my-0.5 flex items-center gap-3 rounded-[7px] px-3 py-2.5 text-[0.91rem] font-medium hover:bg-[#2b382c] ' +
@@ -134,12 +135,12 @@ export function AppLayout() {
                       ? 'bg-[#344333] text-[#e1f4d0] [&>svg]:text-accent'
                       : 'text-[#cbd6c8] [&>svg]:text-[#b4c2af]')
                   }
-                  to={l.path}
-                  key={l.path}
+                  to={link.path}
+                  key={link.path}
                   onClick={close}
                 >
-                  <l.icon size={18} />
-                  {l.label}
+                  <link.icon size={18} />
+                  {link.label}
                 </NavLink>
               ))}
           </nav>
@@ -166,7 +167,7 @@ export function AppLayout() {
             <span className="grid size-9 place-items-center rounded-full bg-[#dce8c4] text-[0.82rem] font-[650] text-[#354c31]">
               {identity.name
                 .split(' ')
-                .map((s) => s[0])
+                .map((word) => word[0])
                 .slice(0, 2)
                 .join('')}
             </span>

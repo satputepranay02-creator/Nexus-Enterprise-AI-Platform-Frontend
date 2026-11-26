@@ -1,3 +1,4 @@
+// Sends a thumbs up/down rating to the backend.
 import type { HttpClient } from '../../../shared/api/client'
 import type { FeedbackRequest } from '../../../shared/api/generated/openapi'
 

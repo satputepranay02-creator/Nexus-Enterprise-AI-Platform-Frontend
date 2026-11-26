@@ -1,3 +1,4 @@
+// The real backend: turns each Workspace function into a call to the FastAPI server.
 import type { Summary, Workspace } from '../shared/types/workspace'
 import { createHttpClient } from '../shared/api/client'
 import { routeMissing } from '../shared/api/errors'
@@ -22,6 +23,10 @@ import {
   listApprovals,
 } from '../features/approvals/api/approvals.api'
 
+// Pages never call fetch() directly. They call functions on this object (api.send,
+// api.documents, ...). demoWorkspace.ts has the same functions with fake data, so
+// the same pages work in both modes.
+// `signal` lets React Query cancel a request when the page no longer needs it.
 export function liveWorkspace(token: string, expired: () => void): Workspace {
   // Chats visited during this sign-in. Used only until GET /conversations exists.
   const summaries = new Map<string, Summary>()
@@ -31,13 +36,16 @@ export function liveWorkspace(token: string, expired: () => void): Workspace {
     async recent(signal) {
       try {
         return await listConversations(request, signal)
-      } catch (e) {
-        if (!routeMissing(e)) throw e
+      } catch (error) {
+        // The backend may not have the "list conversations" route yet.
+        // In that case, show the chats remembered in `summaries` instead.
+        if (!routeMissing(error)) throw error
         return [...summaries.values()].sort((a, b) => b.updated.localeCompare(a.updated))
       }
     },
     async conversation(id, signal) {
       const result = await getConversation(request, id, signal)
+      // Remember this chat for the fallback list: first message as title, last message time.
       if (result.messages.length)
         summaries.set(id, {
           id,

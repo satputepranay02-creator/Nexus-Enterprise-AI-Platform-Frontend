@@ -1,3 +1,4 @@
+// The sign-in context, plus hooks: useAuth() for login state, useWorkspace() for the signed-in user and API.
 import { createContext, useContext } from 'react'
 import type { Identity, Workspace } from '../types/workspace'
 

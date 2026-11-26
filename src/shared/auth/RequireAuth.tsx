@@ -1,3 +1,4 @@
+// Wrappers that send signed-out users to /login and hide pages the user has no access to.
 import type { ReactNode } from 'react'
 import { Navigate, useLocation } from 'react-router-dom'
 import type { Capability } from '../types/workspace'
@@ -8,7 +9,7 @@ import { LoadingState } from '../components/LoadingState'
 
 export function RequireAuth({ children }: { children: ReactNode }) {
   const { session, loading } = useAuth()
-  const loc = useLocation()
+  const location = useLocation()
   if (loading)
     return (
       <main className="flex min-h-dvh flex-col items-center justify-center gap-[15px]">
@@ -16,7 +17,7 @@ export function RequireAuth({ children }: { children: ReactNode }) {
       </main>
     )
   if (!session)
-    return <Navigate to={'/login?next=' + encodeURIComponent(safeReturn(loc.pathname))} replace />
+    return <Navigate to={'/login?next=' + encodeURIComponent(safeReturn(location.pathname))} replace />
   return children
 }
 

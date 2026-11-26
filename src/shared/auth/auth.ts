@@ -1,3 +1,4 @@
+// Firebase sign-in: starts the login redirect, finishes it when the user comes back, and signs out.
 import type { Identity } from '../types/workspace'
 export const config = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
@@ -41,9 +42,9 @@ export async function startLogin(returnTo: string) {
   window.history.replaceState(null, '', '/auth/callback')
   try {
     await sdk.signInWithRedirect(auth, provider)
-  } catch (e) {
+  } catch (error) {
     window.history.replaceState(null, '', '/login')
-    throw e
+    throw error
   }
 }
 export async function finishLogin() {

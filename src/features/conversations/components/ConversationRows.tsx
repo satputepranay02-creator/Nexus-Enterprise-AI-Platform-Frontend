@@ -1,3 +1,4 @@
+// A clickable list of conversations.
 import { Link } from 'react-router-dom'
 import { MessageSquare, ChevronRight } from 'lucide-react'
 import type { Summary } from '../../../shared/types/workspace'

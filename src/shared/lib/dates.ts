@@ -1,9 +1,10 @@
+// Formats a date like "Nov 27 · 3:05 PM".
 export function when(date: string) {
-  const d = new Date(date)
-  if (Number.isNaN(+d)) return ''
+  const parsed = new Date(date)
+  if (Number.isNaN(+parsed)) return ''
   return (
-    d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) +
+    parsed.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) +
     ' · ' +
-    d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })
+    parsed.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })
   )
 }

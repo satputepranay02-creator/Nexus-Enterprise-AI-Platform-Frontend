@@ -1,3 +1,4 @@
+// Turns failed HTTP responses into friendly error messages.
 export class ApiError extends Error {
   constructor(
     public status: number,

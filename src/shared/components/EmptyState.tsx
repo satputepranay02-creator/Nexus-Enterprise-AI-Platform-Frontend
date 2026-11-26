@@ -1,3 +1,4 @@
+// Messages shown when a list has nothing in it yet.
 import type { ReactNode } from 'react'
 
 const emptyBox =

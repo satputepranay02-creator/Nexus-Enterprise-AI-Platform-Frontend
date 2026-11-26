@@ -1,3 +1,4 @@
+// Shows all the messages in a conversation.
 import type { Message } from '../../../shared/types/workspace'
 import { FeedbackButtons } from '../../feedback'
 import { MessageBubble } from './MessageBubble'
@@ -13,12 +14,12 @@ export function MessageList({
 }) {
   return (
     <div className="grid gap-4" role="log" aria-label="Conversation messages">
-      {messages.map((m, i) => (
-        <MessageBubble key={m.id || m.created_at + i} message={m} id={id} />
+      {messages.map((message, index) => (
+        <MessageBubble key={message.id || message.created_at + index} message={message} id={id} />
       ))}
       {!demo &&
         import.meta.env.VITE_ENABLE_FEEDBACK === 'true' &&
-        messages.some((m) => m.role === 'assistant') && <FeedbackButtons id={id} />}
+        messages.some((message) => message.role === 'assistant') && <FeedbackButtons id={id} />}
     </div>
   )
 }

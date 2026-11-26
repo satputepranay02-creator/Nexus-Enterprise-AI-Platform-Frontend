@@ -1,3 +1,4 @@
+// Sends one chat message to the backend and checks the reply's shape.
 import { z } from 'zod'
 import type { ChatRequest, ChatResponse } from '../../../shared/api/generated/openapi'
 import type { HttpClient } from '../../../shared/api/client'

@@ -1,3 +1,4 @@
+// A spinner with a "Loading..." message.
 import { LoaderCircle } from 'lucide-react'
 
 export function LoadingState({ text = 'Loading…' }: { text?: string }) {

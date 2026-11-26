@@ -11,6 +11,40 @@ The layout follows section 6 of the frontend project plan.
 - `src/shared/` contains the HTTP client and errors, generated API types (`api/generated/`), auth (`AuthProvider`, `RequireAuth`, `permissions`), shared types and reusable UI.
 - `src/styles/globals.css` holds the Tailwind CSS theme. Components are styled with Tailwind classes.
 
+## Beginner guide
+
+New to the code? Read this first.
+
+**What you should know:** JavaScript, React basics (components, props, `useState`, `useEffect`), and a little TypeScript (types like `string[]` and `Record<string, number>`).
+
+**Libraries used, in one line each:**
+
+- **React Router** picks which page to show for each URL (`src/app/router.tsx`).
+- **React Query** (`@tanstack/react-query`) fetches data from the backend and remembers it. See the comment in `src/app/providers.tsx` for the few functions the app uses.
+- **Tailwind CSS** styles elements with class names like `flex gap-2`. Long class lists are kept in constants at the top of each file.
+- **Zod** checks that data from the backend has the shape the app expects (the `z.object(...)` code in `api/` files).
+- **Firebase Auth** handles real sign-in. Demo mode skips it.
+- **lucide-react** provides the icons.
+
+**How a page gets its data:**
+
+1. A page calls `useWorkspace()` to get `api` (the signed-in user's Workspace).
+2. It calls `useQuery` with a function like `api.documents()`.
+3. In demo mode `api` is `src/app/demoWorkspace.ts` (fake data in memory). In live mode it is `src/app/liveWorkspace.ts`, which calls the backend through `src/shared/api/client.ts`.
+
+Pages never call `fetch` directly, so the same page works in both modes.
+
+**Suggested reading order:**
+
+1. `src/main.tsx` -> `src/app/App.tsx` -> `src/app/providers.tsx` -> `src/app/router.tsx`
+2. `src/shared/types/workspace.ts` (the data shapes and the Workspace interface)
+3. A simple page: `src/features/conversations/pages/HistoryPage.tsx`
+4. A page that changes data: `src/features/documents/pages/DocumentDetailsPage.tsx`
+5. The chat: `src/features/chat/pages/ChatPage.tsx`, then `src/features/chat/ChatProvider.tsx`
+6. Sign-in last: `src/shared/auth/AuthProvider.tsx` and `src/shared/auth/auth.ts`
+
+Every file starts with a one-line comment saying what it does. To try things safely, run the app in demo mode (see below).
+
 ## Run locally
 
 Use Node 24.12 or newer and npm.

@@ -1,3 +1,4 @@
+// The "Recent chats" list in the sidebar.
 import { Link } from 'react-router-dom'
 import { History, MessageSquare } from 'lucide-react'
 import { useConversations } from '../hooks/useConversations'
@@ -18,15 +19,15 @@ export function ConversationSidebar({ onNavigate }: { onNavigate: () => void }) 
           <History size={14} />
         </Link>
       </div>
-      {recents.data?.slice(0, 4).map((c) => (
+      {recents.data?.slice(0, 4).map((conversation) => (
         <Link
           className="flex items-center gap-[9px] rounded-[5px] px-1 py-2 text-[0.82rem] text-[#b9c6b7] hover:bg-[#2b382c]"
-          to={'/chat/' + encodeURIComponent(c.id)}
-          key={c.id}
+          to={'/chat/' + encodeURIComponent(conversation.id)}
+          key={conversation.id}
           onClick={onNavigate}
         >
           <MessageSquare size={14} />
-          <span className="truncate">{c.title}</span>
+          <span className="truncate">{conversation.title}</span>
         </Link>
       ))}
       {!recents.data?.length && (

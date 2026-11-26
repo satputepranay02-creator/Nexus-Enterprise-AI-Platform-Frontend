@@ -1,3 +1,4 @@
+// The suggested questions shown on the new-chat screen.
 export const prompts = [
   {
     title: 'Summarize a policy',

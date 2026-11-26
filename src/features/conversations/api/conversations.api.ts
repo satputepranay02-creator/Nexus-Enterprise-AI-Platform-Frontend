@@ -1,3 +1,4 @@
+// Backend calls to list, open and delete conversations.
 import { z } from 'zod'
 import type { HttpClient } from '../../../shared/api/client'
 import { ApiError } from '../../../shared/api/errors'
@@ -34,7 +35,7 @@ export async function listConversations(
 ): Promise<Summary[]> {
   return list
     .parse(await request('conversations', 'conversation.list', { signal }))
-    .items.map((c) => ({ id: c.id, title: c.title || 'Untitled conversation', updated: c.updated_at }))
+    .items.map((item) => ({ id: item.id, title: item.title || 'Untitled conversation', updated: item.updated_at }))
 }
 
 // Proposed contract: DELETE /api/v1/conversations/{id}.

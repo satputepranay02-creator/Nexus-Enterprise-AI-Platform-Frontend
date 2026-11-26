@@ -1,3 +1,4 @@
+// The message box with the Send / Stop button.
 import { useState, type RefObject } from 'react'
 import { Link } from 'react-router-dom'
 import { Library, CornerDownLeft, Square, ArrowUp } from 'lucide-react'
@@ -36,8 +37,8 @@ export function ChatComposer({
     <>
       <form
         className={composerBox}
-        onSubmit={(e) => {
-          e.preventDefault()
+        onSubmit={(event) => {
+          event.preventDefault()
           void state.send(id, draft)
         }}
       >
@@ -52,10 +53,10 @@ export function ChatComposer({
           maxLength={32000}
           value={draft}
           disabled={pending}
-          onChange={(e) => state.edit(id, e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
-              e.preventDefault()
+          onChange={(event) => state.edit(id, event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+              event.preventDefault()
               void state.send(id, draft)
             }
           }}
