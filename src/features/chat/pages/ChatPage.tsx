@@ -30,7 +30,11 @@ const heroTitle =
 const promptCard =
   'flex min-h-[136px] flex-col items-start gap-1 rounded-xl border border-line bg-white px-[17px] pt-4 pb-[17px] text-left font-[550] text-ink shadow-[0_2px_3px_#18281703] hover:border-[#adbf9e] max-sm:grid max-sm:min-h-0 max-sm:grid-cols-[35px_1fr] max-sm:gap-x-3 max-sm:gap-y-0.5 max-sm:p-3'
 
-const promptTones = ['bg-[#e9f4dc] text-[#4a7135]', 'bg-[#e9e6f6] text-[#65598c]', 'bg-[#fbead6] text-[#8e642f]']
+const promptTones = [
+  'bg-[#e9f4dc] text-[#4a7135]',
+  'bg-[#e9e6f6] text-[#65598c]',
+  'bg-[#fbead6] text-[#8e642f]',
+]
 const sectionHead = 'mb-[13px] flex items-center justify-between gap-3'
 
 export function ChatPage() {

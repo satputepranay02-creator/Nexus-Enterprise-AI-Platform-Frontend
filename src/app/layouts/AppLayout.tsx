@@ -68,8 +68,9 @@ export function AppLayout() {
   const mobileRef = useRef<HTMLDialogElement>(null)
   const main = useRef<HTMLElement>(null)
   const current =
-    links.find((link) => location.pathname === link.path || location.pathname.startsWith(link.path + '/'))?.label ||
-    (location.pathname === '/history' ? 'Conversation history' : 'Workspace')
+    links.find(
+      (link) => location.pathname === link.path || location.pathname.startsWith(link.path + '/'),
+    )?.label || (location.pathname === '/history' ? 'Conversation history' : 'Workspace')
   useEffect(() => {
     document.title = current + ' · Nexus'
     const start = performance.now()
@@ -115,10 +116,7 @@ export function AppLayout() {
           </button>
         </div>
         <div className="flex-1 overflow-y-auto px-4 py-2.5 max-lg:px-3">
-          <button
-            className={newChatButton}
-            onClick={newChat}
-          >
+          <button className={newChatButton} onClick={newChat}>
             <Plus size={18} />
             New conversation
             <SquarePen size={15} />

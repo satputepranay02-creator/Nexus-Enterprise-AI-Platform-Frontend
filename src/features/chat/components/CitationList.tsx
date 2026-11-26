@@ -19,7 +19,9 @@ export function CitationList({
             <FileText size={15} className="mr-[5px] align-middle" />
             {citation.title || citation.document_id}
           </summary>
-          <p className="mt-[5px] text-[0.9rem]">{citation.snippet || 'Source document ' + citation.document_id}</p>
+          <p className="mt-[5px] text-[0.9rem]">
+            {citation.snippet || 'Source document ' + citation.document_id}
+          </p>
           {canOpen && (
             <Link
               className="mt-[5px] inline-block text-[0.9rem] underline"

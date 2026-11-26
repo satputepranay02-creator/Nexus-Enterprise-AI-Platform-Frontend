@@ -3,7 +3,8 @@ import type { ButtonHTMLAttributes } from 'react'
 
 const variants = {
   default: 'border border-line bg-white text-ink px-[0.85rem] py-[0.55rem]',
-  primary: 'border border-[#b4d98d] bg-accent text-[#233c23] font-semibold px-4 py-[0.62rem] disabled:opacity-55',
+  primary:
+    'border border-[#b4d98d] bg-accent text-[#233c23] font-semibold px-4 py-[0.62rem] disabled:opacity-55',
   danger: 'border border-line bg-[#864330] text-white px-[0.85rem] py-[0.55rem]',
   icon: 'p-[0.4rem] text-ink',
 }

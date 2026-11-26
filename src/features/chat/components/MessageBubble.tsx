@@ -22,13 +22,13 @@ export function Bubble({
   return (
     <article
       data-author={user ? 'user' : 'assistant'}
-      className={
-        'rounded-xl border border-line px-5 py-4 ' + (user ? 'bg-[#edf2e7]' : 'bg-white')
-      }
+      className={'rounded-xl border border-line px-5 py-4 ' + (user ? 'bg-[#edf2e7]' : 'bg-white')}
     >
       <header className="mb-[9px] flex items-center gap-[9px] text-[#32452e]">
         {title}
-        {time !== undefined && <time className="ml-auto text-[0.76rem] text-[#626e5e]">{time}</time>}
+        {time !== undefined && (
+          <time className="ml-auto text-[0.76rem] text-[#626e5e]">{time}</time>
+        )}
       </header>
       {children}
     </article>

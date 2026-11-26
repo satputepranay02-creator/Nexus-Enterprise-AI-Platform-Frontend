@@ -64,8 +64,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     setActive(id)
     // Retrying the same text reuses the old key, so the server can tell
     // it's a retry and won't save the message twice.
-    const retryKey =
-      previousFailure?.text === text ? previousFailure.key : crypto.randomUUID()
+    const retryKey = previousFailure?.text === text ? previousFailure.key : crypto.randomUUID()
     reset(id)
     const pathAtStart = currentPath.current
 

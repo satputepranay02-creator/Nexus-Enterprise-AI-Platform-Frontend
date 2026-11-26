@@ -37,7 +37,8 @@ export function ApprovalDetails({ id }: { id: string }) {
     return () => clearTimeout(timer)
   }, [approval, id, identity.scope, cache])
   const decision = useMutation({
-    mutationFn: (selected: NonNullable<typeof choice>) => api.decide!(selected.item, selected.approved),
+    mutationFn: (selected: NonNullable<typeof choice>) =>
+      api.decide!(selected.item, selected.approved),
     onSettled: () => {
       setChoice(null)
       void cache.invalidateQueries({ queryKey: key })
@@ -56,7 +57,11 @@ export function ApprovalDetails({ id }: { id: string }) {
       ) : (
         approval && (
           <>
-            <PageTitle kicker="APPROVAL REQUEST" title={approval.operation} description={approval.reason} />
+            <PageTitle
+              kicker="APPROVAL REQUEST"
+              title={approval.operation}
+              description={approval.reason}
+            />
             <div className={detailPanel}>
               <dl className={detailList}>
                 {Object.entries({
@@ -75,7 +80,9 @@ export function ApprovalDetails({ id }: { id: string }) {
               <pre className={codeBlock}>{JSON.stringify(approval.parameters, null, 2)}</pre>
               {approval.status === 'Pending' && Date.parse(approval.expires) > Date.now() && (
                 <DialogActions>
-                  <Button onClick={() => setChoice({ item: approval, approved: false })}>Reject</Button>
+                  <Button onClick={() => setChoice({ item: approval, approved: false })}>
+                    Reject
+                  </Button>
                   <Button
                     variant="primary"
                     onClick={() => setChoice({ item: approval, approved: true })}

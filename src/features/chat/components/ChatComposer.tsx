@@ -62,11 +62,7 @@ export function ChatComposer({
           }}
         />
         <div className="flex items-center justify-between gap-3">
-          <button
-            type="button"
-            className={knowledgeButton}
-            onClick={() => setKnowledge(true)}
-          >
+          <button type="button" className={knowledgeButton} onClick={() => setKnowledge(true)}>
             <Library size={15} />
             Workspace knowledge
           </button>

@@ -44,4 +44,5 @@ export const recordIcon =
 export const recordTitle = 'flex-1 text-[0.91rem] max-sm:[overflow-wrap:anywhere]'
 export const detailPanel = panel + ' mt-3 p-[22px] max-sm:p-3.5'
 export const detailList = 'mb-5 grid grid-cols-[minmax(110px,1fr)_3fr] gap-x-5 gap-y-3'
-export const codeBlock = 'rounded-lg bg-[#f1f4ec] p-3.5 font-mono text-sm whitespace-pre-wrap [overflow-wrap:anywhere]'
+export const codeBlock =
+  'rounded-lg bg-[#f1f4ec] p-3.5 font-mono text-sm whitespace-pre-wrap [overflow-wrap:anywhere]'

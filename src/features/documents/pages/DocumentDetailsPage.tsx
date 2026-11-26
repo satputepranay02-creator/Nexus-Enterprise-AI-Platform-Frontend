@@ -23,7 +23,9 @@ export function DocumentDetailsPage() {
     queryKey: key,
     queryFn: ({ signal }) => api.document!(id, signal),
     refetchInterval: (query) =>
-      query.state.data && isProcessing(query.state.data) ? pollInterval(query.state.dataUpdateCount) : false,
+      query.state.data && isProcessing(query.state.data)
+        ? pollInterval(query.state.dataUpdateCount)
+        : false,
   })
   const remove = useMutation({
     mutationFn: () => api.removeDocument!(id),

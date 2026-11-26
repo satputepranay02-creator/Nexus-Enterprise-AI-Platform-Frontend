@@ -36,7 +36,11 @@ export function ApprovalsPage() {
       ) : (
         <div className={listPanel}>
           {items.data.map((approval) => (
-            <Link className={recordClass} to={'/approvals/' + encodeURIComponent(approval.id)} key={approval.id}>
+            <Link
+              className={recordClass}
+              to={'/approvals/' + encodeURIComponent(approval.id)}
+              key={approval.id}
+            >
               <span className={recordIcon}>
                 <ShieldCheck size={19} />
               </span>

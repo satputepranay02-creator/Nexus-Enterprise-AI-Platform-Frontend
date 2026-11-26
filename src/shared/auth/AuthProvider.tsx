@@ -140,7 +140,9 @@ export function AuthProvider({
 async function withCapabilities(identity: Identity, api: Workspace): Promise<Identity> {
   try {
     const me = await api.me?.()
-    return me ? { ...identity, name: me.name || identity.name, capabilities: me.capabilities } : identity
+    return me
+      ? { ...identity, name: me.name || identity.name, capabilities: me.capabilities }
+      : identity
   } catch (error) {
     if (routeMissing(error)) return identity
     throw error

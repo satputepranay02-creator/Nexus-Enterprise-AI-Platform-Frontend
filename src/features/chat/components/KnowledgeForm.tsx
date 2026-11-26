@@ -44,7 +44,12 @@ export function KnowledgeForm() {
       for (let i = 0; i < 112; i++)
         for (let j = 0; j < 32; j++) {
           const corners = [point(i, j), point(i + 1, j), point(i + 1, j + 1), point(i, j + 1)]
-          faces.push({ corners, depth: corners.reduce((sum, corner) => sum + corner.z, 0) / 4, i, j })
+          faces.push({
+            corners,
+            depth: corners.reduce((sum, corner) => sum + corner.z, 0) / 4,
+            i,
+            j,
+          })
         }
       faces.sort((a, b) => a.depth - b.depth)
       for (const { corners, depth, i, j } of faces) {

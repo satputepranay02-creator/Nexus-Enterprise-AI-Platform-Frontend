@@ -35,7 +35,11 @@ export async function listConversations(
 ): Promise<Summary[]> {
   return list
     .parse(await request('conversations', 'conversation.list', { signal }))
-    .items.map((item) => ({ id: item.id, title: item.title || 'Untitled conversation', updated: item.updated_at }))
+    .items.map((item) => ({
+      id: item.id,
+      title: item.title || 'Untitled conversation',
+      updated: item.updated_at,
+    }))
 }
 
 // Proposed contract: DELETE /api/v1/conversations/{id}.

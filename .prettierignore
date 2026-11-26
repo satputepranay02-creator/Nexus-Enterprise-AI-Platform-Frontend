@@ -1,0 +1,8 @@
+dist/
+coverage/
+test-results/
+playwright-report/
+package-lock.json
+contracts/
+src/shared/api/generated/
+*.md

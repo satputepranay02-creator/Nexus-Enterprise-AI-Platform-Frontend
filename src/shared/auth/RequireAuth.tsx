@@ -17,7 +17,9 @@ export function RequireAuth({ children }: { children: ReactNode }) {
       </main>
     )
   if (!session)
-    return <Navigate to={'/login?next=' + encodeURIComponent(safeReturn(location.pathname))} replace />
+    return (
+      <Navigate to={'/login?next=' + encodeURIComponent(safeReturn(location.pathname))} replace />
+    )
   return children
 }
 

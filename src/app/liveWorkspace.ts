@@ -17,11 +17,7 @@ import {
   listDocuments,
   uploadDocument,
 } from '../features/documents/api/documents.api'
-import {
-  decideApproval,
-  getApproval,
-  listApprovals,
-} from '../features/approvals/api/approvals.api'
+import { decideApproval, getApproval, listApprovals } from '../features/approvals/api/approvals.api'
 
 // Pages never call fetch() directly. They call functions on this object (api.send,
 // api.documents, ...). demoWorkspace.ts has the same functions with fake data, so

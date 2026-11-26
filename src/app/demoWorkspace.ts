@@ -112,7 +112,8 @@ export function createDemo(): Workspace {
       .filter((doc) => doc.status === 'Ready' && doc.excerpt)
       .map((doc) => ({
         doc,
-        score: words.filter((word) => (doc.title + ' ' + doc.excerpt).toLowerCase().includes(word)).length,
+        score: words.filter((word) => (doc.title + ' ' + doc.excerpt).toLowerCase().includes(word))
+          .length,
       }))
       .filter((match) => match.score)
       .sort((a, b) => b.score - a.score)
@@ -179,7 +180,8 @@ export function createDemo(): Workspace {
   // Finds an approval request and marks it Expired if its deadline has passed.
   function review(id: string) {
     const approval = required(approvals.find((item) => item.id === id))
-    if (approval.status === 'Pending' && Date.parse(approval.expires) <= Date.now()) approval.status = 'Expired'
+    if (approval.status === 'Pending' && Date.parse(approval.expires) <= Date.now())
+      approval.status = 'Expired'
     return approval
   }
   // The Workspace functions pages call. structuredClone hands back a copy, so a page
@@ -223,7 +225,11 @@ export function createDemo(): Workspace {
     async feedback(id, rating, comment, messageId) {
       await wait(120)
       const conversation = required(conversations.get(id))
-      required(conversation.messages.find((message) => message.id === messageId && message.role === 'assistant'))
+      required(
+        conversation.messages.find(
+          (message) => message.id === messageId && message.role === 'assistant',
+        ),
+      )
       ratings.set(id + '/' + messageId, { rating, comment })
     },
     async documents(signal) {

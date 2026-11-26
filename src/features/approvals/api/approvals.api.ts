@@ -46,7 +46,9 @@ export async function listApprovals(request: HttpClient, signal?: AbortSignal) {
 }
 
 export async function getApproval(request: HttpClient, id: string, signal?: AbortSignal) {
-  return toItem(approval.parse(await request('approvals/' + encode(id), 'approval.read', { signal })))
+  return toItem(
+    approval.parse(await request('approvals/' + encode(id), 'approval.read', { signal })),
+  )
 }
 
 export async function decideApproval(request: HttpClient, item: Approval, approved: boolean) {

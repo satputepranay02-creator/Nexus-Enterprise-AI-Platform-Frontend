@@ -14,7 +14,10 @@ export function SearchResultCard({ result, canOpen }: { result: SearchCard; canO
       <h3>{result.title || result.document_id}</h3>
       <p className="text-muted">{result.snippet}</p>
       {canOpen && (
-        <Link className="inline-block underline" to={'/documents/' + encodeURIComponent(result.document_id)}>
+        <Link
+          className="inline-block underline"
+          to={'/documents/' + encodeURIComponent(result.document_id)}
+        >
           View document
         </Link>
       )}
