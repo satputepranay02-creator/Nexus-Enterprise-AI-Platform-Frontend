@@ -1,0 +1,79 @@
+@import 'tailwindcss';
+
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-sm: 35rem;
+  --breakpoint-md: 48.75rem;
+  --breakpoint-lg: 65.625rem;
+  --breakpoint-2xl: 100rem;
+  --font-sans: 'Inter', 'Segoe UI', Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', Consolas, monospace;
+  --color-ink: #202820;
+  --color-muted: #596359;
+  --color-line: #dce1d7;
+  --color-accent: #c5f77a;
+  --color-forest: #294f37;
+  --color-canvas: #f7f8f4;
+  --color-night: #1b251f;
+}
+
+@layer base {
+  html {
+    color: #232b25;
+    background: var(--color-canvas);
+    font-synthesis: none;
+  }
+  a {
+    color: #315c3a;
+  }
+  button,
+  a {
+    touch-action: manipulation;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :is(button, a, input, textarea, summary):focus-visible {
+    outline: 3px solid #548636;
+    outline-offset: 3px;
+  }
+  h1,
+  h2,
+  h3,
+  strong {
+    font-weight: 600;
+  }
+  h1 {
+    letter-spacing: -0.055em;
+    line-height: 1.12;
+  }
+  h2 {
+    font-size: 1.2rem;
+    letter-spacing: -0.035em;
+    line-height: 1.4;
+  }
+  h3 {
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
+  }
+  svg {
+    display: inline;
+    flex-shrink: 0;
+    stroke-width: 1.7;
+  }
+  small {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--color-muted);
+  }
+  p,
+  dd {
+    overflow-wrap: anywhere;
+  }
+  dt {
+    color: var(--color-muted);
+  }
+  main:focus {
+    outline: none;
+  }
+}

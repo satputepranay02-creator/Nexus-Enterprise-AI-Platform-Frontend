@@ -1,0 +1,33 @@
+server {
+    listen 8080;
+    server_name _;
+    root /usr/share/nginx/html;
+    server_tokens off;
+    add_header X-Content-Type-Options nosniff always;
+    add_header Referrer-Policy no-referrer always;
+    add_header X-Frame-Options DENY always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self' https://apis.google.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src 'self' https://${FIREBASE_AUTH_HOST}; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'" always;
+    proxy_ssl_server_name on;
+    proxy_ssl_verify on;
+    proxy_ssl_trusted_certificate /etc/ssl/certs/ca-certificates.crt;
+    proxy_ssl_verify_depth 5;
+    location = /api/health {
+        proxy_pass ${BACKEND_ORIGIN}/health;
+    }
+    location ^~ /api/ {
+        proxy_read_timeout 300s;
+        proxy_pass ${BACKEND_ORIGIN};
+    }
+    # The Firebase helper must retain its own frame/script policy inside the same-origin iframe.
+    location ^~ /__/auth/ {
+        add_header Referrer-Policy no-referrer always;
+        proxy_set_header Host ${FIREBASE_AUTH_HOST};
+        proxy_pass https://${FIREBASE_AUTH_HOST};
+    }
+    location = /healthz { access_log off; return 200 "ok"; }
+    location ^~ /assets/ { expires 1y; try_files $uri =404; }
+    location = /index.html { expires -1; }
+    location / { try_files $uri $uri/ /index.html; }
+}
