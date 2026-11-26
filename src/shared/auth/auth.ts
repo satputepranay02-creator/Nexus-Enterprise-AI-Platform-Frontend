@@ -51,8 +51,8 @@ export async function finishLogin() {
   const result = await sdk.getRedirectResult(auth)
   const user = result?.user || auth.currentUser
   if (!user) throw Error('Sign-in was not completed')
-  const token = await user.getIdTokenResult(),
-    tenant = token.claims.tenant_id || user.tenantId
+  const token = await user.getIdTokenResult()
+  const tenant = token.claims.tenant_id || user.tenantId
   if (typeof tenant !== 'string' || !tenant) {
     await sdk.signOut(auth)
     throw Error('Workspace identity is missing')

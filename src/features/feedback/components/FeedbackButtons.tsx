@@ -7,9 +7,9 @@ import { ErrorState } from '../../../shared/components/ErrorState'
 import { Button } from '../../../shared/components/Button'
 
 export function FeedbackButtons({ id, messageId }: { id: string; messageId?: string }) {
-  const { api, identity } = useWorkspace(),
-    [rating, setRating] = useState<1 | -1 | null>(null),
-    [comment, setComment] = useState('')
+  const { api, identity } = useWorkspace()
+  const [rating, setRating] = useState<1 | -1 | null>(null)
+  const [comment, setComment] = useState('')
   const mutation = useMutation({
     mutationFn: (value: 1 | -1) => api.feedback(id, value, comment, messageId),
     onSuccess: () => setRating(null),

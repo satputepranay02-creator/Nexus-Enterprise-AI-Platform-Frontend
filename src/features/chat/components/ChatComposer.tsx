@@ -7,6 +7,15 @@ import { Dialog } from '../../../shared/components/Dialog'
 import { buttonClass } from '../../../shared/components/Button'
 import { useSendMessage } from '../hooks/useSendMessage'
 
+const composerBox =
+  'grid gap-2 rounded-[14px] border border-[#cdd5c7] bg-white px-[18px] pt-4 pb-[13px] shadow-[0_3px_8px_#26382206] focus-within:border-[#87a371] focus-within:shadow-[0_0_0_2px_#89aa711b] max-sm:p-3'
+
+const composerInput =
+  'h-11 max-h-[200px] min-h-11 w-full resize-y bg-transparent px-0.5 py-px leading-normal text-ink outline-none placeholder:text-[#697366] focus-visible:outline-none'
+
+const knowledgeButton =
+  'flex items-center gap-2 rounded-md border border-[#dce4d5] bg-[#f3f6ef] px-[9px] py-[5px] text-[0.8rem] font-[550] text-[#455b41] hover:brightness-96'
+
 const send =
   'inline-flex size-[35px] items-center justify-center rounded-lg border border-[#b3d88a] bg-accent text-[#203921] hover:enabled:brightness-96 disabled:border-[#cde0b5] disabled:bg-[#d8eac1] disabled:text-[#5d704e]'
 
@@ -26,7 +35,7 @@ export function ChatComposer({
   return (
     <>
       <form
-        className="grid gap-2 rounded-[14px] border border-[#cdd5c7] bg-white px-[18px] pt-4 pb-[13px] shadow-[0_3px_8px_#26382206] focus-within:border-[#87a371] focus-within:shadow-[0_0_0_2px_#89aa711b] max-sm:p-3"
+        className={composerBox}
         onSubmit={(e) => {
           e.preventDefault()
           void state.send(id, draft)
@@ -38,7 +47,7 @@ export function ChatComposer({
         <textarea
           ref={input}
           id="composer"
-          className="h-11 max-h-[200px] min-h-11 w-full resize-y bg-transparent px-0.5 py-px leading-normal text-ink outline-none placeholder:text-[#697366] focus-visible:outline-none"
+          className={composerInput}
           placeholder="Ask a question about your workspace…"
           maxLength={32000}
           value={draft}
@@ -54,7 +63,7 @@ export function ChatComposer({
         <div className="flex items-center justify-between gap-3">
           <button
             type="button"
-            className="flex items-center gap-2 rounded-md border border-[#dce4d5] bg-[#f3f6ef] px-[9px] py-[5px] text-[0.8rem] font-[550] text-[#455b41] hover:brightness-96"
+            className={knowledgeButton}
             onClick={() => setKnowledge(true)}
           >
             <Library size={15} />

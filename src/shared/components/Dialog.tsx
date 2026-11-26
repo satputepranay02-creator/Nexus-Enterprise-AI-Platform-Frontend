@@ -2,6 +2,9 @@ import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { X } from 'lucide-react'
 import { Button } from './Button'
 
+const dialogBox =
+  'm-auto w-[min(92vw,470px)] rounded-[14px] border border-line bg-[#fbfcf8] p-6 text-ink shadow-[0_16px_70px_#14231630] backdrop:bg-[#14221970] [&_p]:my-3.5 [&_p]:text-muted'
+
 export function Dialog({
   title,
   children,
@@ -11,8 +14,8 @@ export function Dialog({
   children: ReactNode
   onClose: () => void
 }) {
-  const ref = useRef<HTMLDialogElement>(null),
-    id = useId()
+  const ref = useRef<HTMLDialogElement>(null)
+  const id = useId()
   useEffect(() => {
     const el = ref.current!
     const opener = document.activeElement
@@ -26,7 +29,7 @@ export function Dialog({
     <dialog
       ref={ref}
       aria-labelledby={id}
-      className="m-auto w-[min(92vw,470px)] rounded-[14px] border border-line bg-[#fbfcf8] p-6 text-ink shadow-[0_16px_70px_#14231630] backdrop:bg-[#14221970] [&_p]:my-3.5 [&_p]:text-muted"
+      className={dialogBox}
       onCancel={(e) => {
         e.preventDefault()
         onClose()

@@ -25,10 +25,10 @@ it('uses an encoded conversation ID and text for titles', () => {
   expect(screen.getByText('<test>')).toBeTruthy()
 })
 it('deduplicates a retried demo turn and keeps sessions isolated', async () => {
-  const api = createDemo(),
-    signal = new AbortController().signal
-  const first = await api.send(undefined, 'roadmap', 'key', signal),
-    retry = await api.send(undefined, 'roadmap', 'key', signal)
+  const api = createDemo()
+  const signal = new AbortController().signal
+  const first = await api.send(undefined, 'roadmap', 'key', signal)
+  const retry = await api.send(undefined, 'roadmap', 'key', signal)
   expect(retry).toEqual(first)
   expect((await api.conversation(first.conversation_id)).messages).toHaveLength(2)
   await expect(createDemo().conversation(first.conversation_id)).rejects.toMatchObject({
@@ -36,8 +36,8 @@ it('deduplicates a retried demo turn and keeps sessions isolated', async () => {
   })
 })
 it('requires a pending bound approval and rejects a stale decision', async () => {
-  const api = createDemo(),
-    [item] = await api.approvals!()
+  const api = createDemo()
+  const [item] = await api.approvals!()
   await expect(api.decide!({ ...item, fingerprint: 'outdated' }, true)).rejects.toMatchObject({
     status: 409,
   })
@@ -45,9 +45,9 @@ it('requires a pending bound approval and rejects a stale decision', async () =>
   await expect(api.decide!(item, false)).rejects.toMatchObject({ status: 409 })
 })
 it('aborts before a demo send takes effect', async () => {
-  const api = createDemo(),
-    controller = new AbortController(),
-    before = await api.recent()
+  const api = createDemo()
+  const controller = new AbortController()
+  const before = await api.recent()
   const send = api.send(undefined, 'roadmap', 'key', controller.signal)
   controller.abort()
   await expect(send).rejects.toMatchObject({ name: 'AbortError' })

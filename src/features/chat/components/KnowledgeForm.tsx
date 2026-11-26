@@ -1,5 +1,8 @@
 import { useEffect, useRef } from 'react'
 
+const canvasPlacement =
+  'pointer-events-none absolute top-[1%] right-[1.4%] h-[98%] w-[41%] max-sm:top-[10%] max-sm:right-[-7%] max-sm:h-[80%] max-sm:w-[44%] max-sm:opacity-85'
+
 // Render a folded torus as a depth-sorted wire mesh at the display's pixel density.
 export function KnowledgeForm() {
   const ref = useRef<HTMLCanvasElement>(null)
@@ -8,24 +11,24 @@ export function KnowledgeForm() {
     function draw() {
       const ctx = canvas.getContext('2d')
       if (!ctx) return
-      const w = canvas.clientWidth,
-        h = canvas.clientHeight,
-        dpr = Math.min(devicePixelRatio, 2)
+      const w = canvas.clientWidth
+      const h = canvas.clientHeight
+      const dpr = Math.min(devicePixelRatio, 2)
       canvas.width = w * dpr
       canvas.height = h * dpr
       ctx.scale(dpr, dpr)
-      const scale = Math.min(w / 3.35, h / 2.68),
-        tau = Math.PI * 2
+      const scale = Math.min(w / 3.35, h / 2.68)
+      const tau = Math.PI * 2
       function point(i: number, j: number) {
-        const u = (i / 112) * tau,
-          v = (j / 32) * tau
+        const u = (i / 112) * tau
+        const v = (j / 32) * tau
         const radius = 0.94 + 0.18 * Math.cos(3 * u + 0.5)
         const tube = 0.36 + 0.07 * Math.sin(3 * u)
-        const x = (radius + tube * Math.cos(v)) * Math.cos(u),
-          y = (radius + tube * Math.cos(v)) * Math.sin(u)
+        const x = (radius + tube * Math.cos(v)) * Math.cos(u)
+        const y = (radius + tube * Math.cos(v)) * Math.sin(u)
         const z = tube * Math.sin(v) + 0.42 * Math.sin(2 * u + 0.2)
-        const py = y * 0.78 - z * 0.63,
-          pz = y * 0.63 + z * 0.78
+        const py = y * 0.78 - z * 0.63
+        const pz = y * 0.63 + z * 0.78
         return {
           x: w * 0.51 + (x * 0.94 + py * 0.34) * scale,
           y: h * 0.46 + (py * 0.94 - x * 0.34) * scale,
@@ -76,5 +79,5 @@ export function KnowledgeForm() {
     draw()
     return () => observer.disconnect()
   }, [])
-  return <canvas ref={ref} className="pointer-events-none absolute top-[1%] right-[1.4%] h-[98%] w-[41%] max-sm:top-[10%] max-sm:right-[-7%] max-sm:h-[80%] max-sm:w-[44%] max-sm:opacity-85" aria-hidden="true" />
+  return <canvas ref={ref} className={canvasPlacement} aria-hidden="true" />
 }

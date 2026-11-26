@@ -222,8 +222,8 @@ export function createDemo(): Workspace {
     async upload(file) {
       if (validateFile(file)) throw new ApiError(422)
       await wait(320)
-      const id = crypto.randomUUID(),
-        kind = file.name.split('.').pop()!.toUpperCase()
+      const id = crypto.randomUUID()
+      const kind = file.name.split('.').pop()!.toUpperCase()
       const d: DocumentItem = {
         id,
         title: file.name,

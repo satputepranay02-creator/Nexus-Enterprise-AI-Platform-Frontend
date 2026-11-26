@@ -7,8 +7,8 @@ import { can } from './permissions'
 import { LoadingState } from '../components/LoadingState'
 
 export function RequireAuth({ children }: { children: ReactNode }) {
-  const { session, loading } = useAuth(),
-    loc = useLocation()
+  const { session, loading } = useAuth()
+  const loc = useLocation()
   if (loading)
     return (
       <main className="flex min-h-dvh flex-col items-center justify-center gap-[15px]">

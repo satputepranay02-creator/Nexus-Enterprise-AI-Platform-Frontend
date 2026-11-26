@@ -6,8 +6,8 @@ import { Button } from '../components/Button'
 import { overline } from '../components/Page'
 
 export function LoginPage() {
-  const { session, loading, error, login } = useAuth(),
-    location = useLocation()
+  const { session, loading, error, login } = useAuth()
+  const location = useLocation()
   const target = safeReturn(new URLSearchParams(location.search).get('next'))
   if (session) return <Navigate to={target} replace />
   return (

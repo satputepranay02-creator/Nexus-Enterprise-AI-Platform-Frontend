@@ -36,8 +36,8 @@ describe('FastAPI transport', () => {
   it.each([401, 403, 404, 409, 413, 422, 429, 500])(
     'normalizes HTTP %i without leaking backend detail or replaying',
     async (status) => {
-      const expired = vi.fn(),
-        fetch = vi.fn().mockResolvedValue(Response.json({ detail: 'internal stack' }, { status }))
+      const expired = vi.fn()
+      const fetch = vi.fn().mockResolvedValue(Response.json({ detail: 'internal stack' }, { status }))
       vi.stubGlobal('fetch', fetch)
       await expect(
         liveWorkspace('test', expired).send('id', 'message', 'key', signal),

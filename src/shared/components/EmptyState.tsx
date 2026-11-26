@@ -1,5 +1,8 @@
 import type { ReactNode } from 'react'
 
+const emptyBox =
+  'grid place-items-center gap-2 rounded-xl border border-dashed border-[#ccd4c6] px-5 py-[55px] text-center [&>svg]:size-[30px] [&>svg]:text-[#728667]'
+
 export function EmptyState({
   icon,
   title,
@@ -10,7 +13,7 @@ export function EmptyState({
   children: ReactNode
 }) {
   return (
-    <div className="grid place-items-center gap-2 rounded-xl border border-dashed border-[#ccd4c6] px-5 py-[55px] text-center [&>svg]:size-[30px] [&>svg]:text-[#728667]">
+    <div className={emptyBox}>
       {icon}
       <h2>{title}</h2>
       <p className="text-muted">{children}</p>

@@ -12,11 +12,11 @@ import { when } from '../../../shared/lib/dates'
 import { IngestionStatus, isProcessing, pollInterval } from '../components/IngestionStatus'
 
 export function DocumentDetailsPage() {
-  const { documentId: id = '' } = useParams(),
-    { api, identity } = useWorkspace(),
-    cache = useQueryClient(),
-    navigate = useNavigate(),
-    [confirm, setConfirm] = useState(false)
+  const { documentId: id = '' } = useParams()
+  const { api, identity } = useWorkspace()
+  const cache = useQueryClient()
+  const navigate = useNavigate()
+  const [confirm, setConfirm] = useState(false)
   const key = ['document', identity.scope, id]
   const doc = useQuery({
     queryKey: key,

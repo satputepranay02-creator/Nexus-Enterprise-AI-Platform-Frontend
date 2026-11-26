@@ -10,13 +10,13 @@ import { Button } from '../../../shared/components/Button'
 import { validateFile } from '../files'
 
 export function DocumentUploader({ close }: { close: () => void }) {
-  const { api, identity } = useWorkspace(),
-    cache = useQueryClient(),
-    navigate = useNavigate()
-  const [file, setFile] = useState<File | null>(null),
-    [error, setError] = useState(''),
-    [hover, setHover] = useState(false),
-    input = useRef<HTMLInputElement>(null)
+  const { api, identity } = useWorkspace()
+  const cache = useQueryClient()
+  const navigate = useNavigate()
+  const [file, setFile] = useState<File | null>(null)
+  const [error, setError] = useState('')
+  const [hover, setHover] = useState(false)
+  const input = useRef<HTMLInputElement>(null)
   const mutation = useMutation({
     mutationFn: (f: File) => api.upload!(f),
     onSuccess: (d) => {

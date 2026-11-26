@@ -35,8 +35,8 @@ export function Bubble({
 }
 
 export function MessageBubble({ message, id }: { message: Message; id: string }) {
-  const { identity } = useWorkspace(),
-    assistant = message.role === 'assistant'
+  const { identity } = useWorkspace()
+  const assistant = message.role === 'assistant'
   return (
     <Bubble
       user={!assistant}

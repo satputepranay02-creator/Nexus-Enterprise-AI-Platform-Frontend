@@ -17,6 +17,18 @@ import { Bubble } from '../components/MessageBubble'
 import { ChatComposer } from '../components/ChatComposer'
 import { prompts } from '../prompts'
 
+const hero =
+  'relative isolate flex min-h-[242px] items-center overflow-hidden rounded-[17px] bg-[radial-gradient(ellipse_at_77%_61%,#304d37_0,#22392b_35%,#18271f_76%)] text-white max-md:min-h-[220px] max-sm:min-h-[222px] max-sm:rounded-xl'
+
+const heroGrid =
+  'absolute inset-0 -z-10 bg-[linear-gradient(#a2c79515_1px,transparent_1px),linear-gradient(90deg,#a2c79515_1px,transparent_1px)] [background-size:28px_28px] [mask-image:linear-gradient(90deg,transparent_22%,#000_85%)] max-sm:[background-size:22px_22px]'
+
+const heroTitle =
+  'mt-4 mb-3 text-[clamp(2.5rem,3.5vw,3.7rem)] leading-[1.04] font-[530] tracking-[-0.055em] max-md:text-[2.65rem] max-sm:text-[2.35rem]'
+
+const promptCard =
+  'flex min-h-[136px] flex-col items-start gap-1 rounded-xl border border-line bg-white px-[17px] pt-4 pb-[17px] text-left font-[550] text-ink shadow-[0_2px_3px_#18281703] hover:border-[#adbf9e] max-sm:grid max-sm:min-h-0 max-sm:grid-cols-[35px_1fr] max-sm:gap-x-3 max-sm:gap-y-0.5 max-sm:p-3'
+
 const promptTones = ['bg-[#e9f4dc] text-[#4a7135]', 'bg-[#e9e6f6] text-[#65598c]', 'bg-[#fbead6] text-[#8e642f]']
 const sectionHead = 'mb-[13px] flex items-center justify-between gap-3'
 
@@ -26,17 +38,17 @@ export function ChatPage() {
 }
 
 function ChatView({ id }: { id: string }) {
-  const { api, identity } = useWorkspace(),
-    state = useSendMessage(),
-    history = useConversations(),
-    cache = useQueryClient(),
-    navigate = useNavigate()
+  const { api, identity } = useWorkspace()
+  const state = useSendMessage()
+  const history = useConversations()
+  const cache = useQueryClient()
+  const navigate = useNavigate()
   const [showDelete, setDelete] = useState(false)
-  const draft = state.drafts[id] || '',
-    failure = state.failures[id],
-    pending = state.active === id
-  const input = useRef<HTMLTextAreaElement>(null),
-    bottom = useRef<HTMLDivElement>(null)
+  const draft = state.drafts[id] || ''
+  const failure = state.failures[id]
+  const pending = state.active === id
+  const input = useRef<HTMLTextAreaElement>(null)
+  const bottom = useRef<HTMLDivElement>(null)
   const conversation = useQuery({
     queryKey: ['messages', identity.scope, id],
     queryFn: ({ signal }) => api.conversation(id, signal),
@@ -65,8 +77,8 @@ function ChatView({ id }: { id: string }) {
   return (
     <Page chat>
       {!id ? (
-        <section className="relative isolate flex min-h-[242px] items-center overflow-hidden rounded-[17px] bg-[radial-gradient(ellipse_at_77%_61%,#304d37_0,#22392b_35%,#18271f_76%)] text-white max-md:min-h-[220px] max-sm:min-h-[222px] max-sm:rounded-xl">
-          <div className="absolute inset-0 -z-10 bg-[linear-gradient(#a2c79515_1px,transparent_1px),linear-gradient(90deg,#a2c79515_1px,transparent_1px)] [background-size:28px_28px] [mask-image:linear-gradient(90deg,transparent_22%,#000_85%)] max-sm:[background-size:22px_22px]" />
+        <section className={hero}>
+          <div className={heroGrid} />
           <div className="z-[1] w-[66%] px-[clamp(22px,3.1vw,48px)] py-[30px] max-sm:w-[72%] max-sm:px-[17px] max-sm:py-[22px]">
             <div
               className={
@@ -75,7 +87,7 @@ function ChatView({ id }: { id: string }) {
             >
               <span className="h-0.5 w-5 bg-[#b7ed76] max-sm:w-3" /> KNOWLEDGE WORKSPACE
             </div>
-            <h1 className="mt-4 mb-3 text-[clamp(2.5rem,3.5vw,3.7rem)] leading-[1.04] font-[530] tracking-[-0.055em] max-md:text-[2.65rem] max-sm:text-[2.35rem]">
+            <h1 className={heroTitle}>
               How can I help
               <br />
               you today<span className="text-[#cbf799]">?</span>
@@ -152,7 +164,7 @@ function ChatView({ id }: { id: string }) {
                 const Icon = [BookOpen, Layers, Compass][i]
                 return (
                   <button
-                    className="flex min-h-[136px] flex-col items-start gap-1 rounded-xl border border-line bg-white px-[17px] pt-4 pb-[17px] text-left font-[550] text-ink shadow-[0_2px_3px_#18281703] hover:border-[#adbf9e] max-sm:grid max-sm:min-h-0 max-sm:grid-cols-[35px_1fr] max-sm:gap-x-3 max-sm:gap-y-0.5 max-sm:p-3"
+                    className={promptCard}
                     disabled={pending}
                     key={p.title}
                     onClick={() => suggest(p.text)}

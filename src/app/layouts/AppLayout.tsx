@@ -29,6 +29,21 @@ import { metric } from '../../shared/api/client'
 import { useSendMessage } from '../../features/chat/hooks/useSendMessage'
 import { ConversationSidebar } from '../../features/conversations'
 
+const newChatButton =
+  'flex min-h-10 w-full items-center gap-2 rounded-lg bg-accent px-3 py-[9px] text-[0.89rem] font-[650] text-[#22351f] hover:brightness-96 [&>svg:last-child]:ml-auto [&>svg:last-child]:opacity-65'
+
+const layoutGrid =
+  'grid min-h-screen grid-cols-[252px_minmax(0,1fr)] max-lg:grid-cols-[218px_minmax(0,1fr)] max-md:block 2xl:grid-cols-[270px_minmax(0,1fr)]'
+
+const mobileMenu =
+  'fixed inset-y-0 left-0 m-0 hidden h-dvh max-h-dvh w-[min(84vw,296px)] flex-col border-0 bg-night p-0 text-white backdrop:bg-[#14221970] max-md:open:flex'
+
+const topBar =
+  'flex h-[66px] items-center gap-3 border-b border-line bg-[#fcfdf9] px-[clamp(24px,3.4vw,59px)] max-lg:h-[60px] max-md:px-[18px] max-sm:gap-[5px] max-sm:px-[9px]'
+
+const statusBadge =
+  'ml-auto flex items-center gap-[7px] rounded-[20px] border border-[#d9e5d0] bg-[#eef4e8] px-2.5 py-1 text-xs text-[#4c6742] max-sm:px-[7px] max-sm:py-[3px] max-sm:text-[0.68rem]'
+
 const links = [
   { path: '/chat', label: 'Assistant', icon: Sparkles },
   { path: '/search', label: 'Knowledge search', icon: Search, cap: 'search' },
@@ -41,16 +56,16 @@ const sideButton =
 const guideRow = 'flex items-start gap-2.5 [&>svg]:mt-[3px] [&>svg]:w-[17px]'
 
 export function AppLayout() {
-  const { identity } = useWorkspace(),
-    { logout } = useAuth(),
-    chat = useSendMessage(),
-    loc = useLocation(),
-    navigate = useNavigate()
-  const [mobile, setMobile] = useState(false),
-    [help, setHelp] = useState(false),
-    [account, setAccount] = useState(false)
-  const mobileRef = useRef<HTMLDialogElement>(null),
-    main = useRef<HTMLElement>(null)
+  const { identity } = useWorkspace()
+  const { logout } = useAuth()
+  const chat = useSendMessage()
+  const loc = useLocation()
+  const navigate = useNavigate()
+  const [mobile, setMobile] = useState(false)
+  const [help, setHelp] = useState(false)
+  const [account, setAccount] = useState(false)
+  const mobileRef = useRef<HTMLDialogElement>(null)
+  const main = useRef<HTMLElement>(null)
   const current =
     links.find((l) => loc.pathname === l.path || loc.pathname.startsWith(l.path + '/'))?.label ||
     (loc.pathname === '/history' ? 'Conversation history' : 'Workspace')
@@ -100,7 +115,7 @@ export function AppLayout() {
         </div>
         <div className="flex-1 overflow-y-auto px-4 py-2.5 max-lg:px-3">
           <button
-            className="flex min-h-10 w-full items-center gap-2 rounded-lg bg-accent px-3 py-[9px] text-[0.89rem] font-[650] text-[#22351f] hover:brightness-96 [&>svg:last-child]:ml-auto [&>svg:last-child]:opacity-65"
+            className={newChatButton}
             onClick={newChat}
           >
             <Plus size={18} />
@@ -166,7 +181,7 @@ export function AppLayout() {
     )
   }
   return (
-    <div className="grid min-h-screen grid-cols-[252px_minmax(0,1fr)] max-lg:grid-cols-[218px_minmax(0,1fr)] max-md:block 2xl:grid-cols-[270px_minmax(0,1fr)]">
+    <div className={layoutGrid}>
       <a
         className="sr-only focus:not-sr-only focus:fixed focus:top-[5px] focus:left-[5px] focus:z-[8] focus:bg-white focus:p-2"
         href="#main"
@@ -178,14 +193,14 @@ export function AppLayout() {
       </aside>
       <dialog
         ref={mobileRef}
-        className="fixed inset-y-0 left-0 m-0 hidden h-dvh max-h-dvh w-[min(84vw,296px)] flex-col border-0 bg-night p-0 text-white backdrop:bg-[#14221970] max-md:open:flex"
+        className={mobileMenu}
         aria-label="Navigation"
         onCancel={() => setMobile(false)}
       >
         {mobile && sidebar()}
       </dialog>
       <div className="min-w-0">
-        <header className="flex h-[66px] items-center gap-3 border-b border-line bg-[#fcfdf9] px-[clamp(24px,3.4vw,59px)] max-lg:h-[60px] max-md:px-[18px] max-sm:gap-[5px] max-sm:px-[9px]">
+        <header className={topBar}>
           <button
             className="hidden p-[0.4rem] text-ink max-md:inline-flex"
             aria-label="Open navigation"
@@ -199,7 +214,7 @@ export function AppLayout() {
             <ChevronRight size={13} />
             <strong className="font-semibold text-[#2c392a]">{current}</strong>
           </div>
-          <span className="ml-auto flex items-center gap-[7px] rounded-[20px] border border-[#d9e5d0] bg-[#eef4e8] px-2.5 py-1 text-xs text-[#4c6742] max-sm:px-[7px] max-sm:py-[3px] max-sm:text-[0.68rem]">
+          <span className={statusBadge}>
             <i className="size-1.5 rounded-full bg-[#618d48]" />
             {identity.demo ? 'Demo workspace' : 'Connected'}
           </span>

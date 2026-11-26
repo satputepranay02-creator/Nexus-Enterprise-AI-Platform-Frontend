@@ -18,8 +18,8 @@ import { when } from '../../../shared/lib/dates'
 import type { Approval } from '../../../shared/types/workspace'
 
 export function ApprovalDetails({ id }: { id: string }) {
-  const { api, identity } = useWorkspace(),
-    cache = useQueryClient()
+  const { api, identity } = useWorkspace()
+  const cache = useQueryClient()
   const [choice, setChoice] = useState<{ item: Approval; approved: boolean } | null>(null)
   const key = ['approval', identity.scope, id]
   const item = useQuery({ queryKey: key, queryFn: ({ signal }) => api.approval!(id, signal) })

@@ -12,8 +12,8 @@ import { DocumentTable } from '../components/DocumentTable'
 import { DocumentUploader } from '../components/DocumentUploader'
 
 export function DocumentsPage() {
-  const { api, identity } = useWorkspace(),
-    [upload, setUpload] = useState(false)
+  const { api, identity } = useWorkspace()
+  const [upload, setUpload] = useState(false)
   const docs = useQuery({
     queryKey: ['documents', identity.scope],
     queryFn: ({ signal }) => api.documents!(signal),

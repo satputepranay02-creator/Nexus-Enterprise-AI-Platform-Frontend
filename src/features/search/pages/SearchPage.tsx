@@ -11,8 +11,8 @@ import { SearchResultCard } from '../components/SearchResultCard'
 import { useSearch } from '../hooks/useSearch'
 
 export function SearchPage() {
-  const { identity } = useWorkspace(),
-    [query, setQuery] = useState('')
+  const { identity } = useWorkspace()
+  const [query, setQuery] = useState('')
   const results = useSearch(query)
   return (
     <Page>

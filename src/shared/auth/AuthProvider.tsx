@@ -16,11 +16,11 @@ export function AuthProvider({
   live: (token: string, expired: () => void) => Workspace
   demo: () => Promise<Workspace>
 }) {
-  const [session, set] = useState<Session | null>(null),
-    [loading, setLoading] = useState(true),
-    [error, setError] = useState('')
-  const cache = useQueryClient(),
-    navigate = useNavigate()
+  const [session, set] = useState<Session | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+  const cache = useQueryClient()
+  const navigate = useNavigate()
   const logout = useCallback(() => {
     if (isDemo) sessionStorage.setItem('nexus.demo.signed-out', '1')
     else void endLogin().catch(() => undefined)
