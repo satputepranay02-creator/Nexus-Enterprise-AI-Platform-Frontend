@@ -2,7 +2,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import {
-  Activity,
   BookOpen,
   ChevronRight,
   ChevronsUpDown,
@@ -215,7 +214,7 @@ export function AppLayout() {
           </div>
           <span className={statusBadge}>
             <i className="size-1.5 rounded-full bg-[#618d48]" />
-            {identity.demo ? 'Demo workspace' : 'Connected'}
+            Connected
           </span>
         </header>
         <main id="main" ref={main} tabIndex={-1}>
@@ -236,13 +235,6 @@ export function AppLayout() {
             <Clock3 />
             Reopen recent conversations from the sidebar.
           </p>
-          {identity.demo && (
-            <p className={guideRow}>
-              <Activity />
-              This demo keeps sample conversations and uploaded files in memory. Reloading resets
-              the workspace.
-            </p>
-          )}
         </Dialog>
       )}
       {account && (
@@ -250,7 +242,8 @@ export function AppLayout() {
           <p>
             <strong className="text-ink">{identity.name}</strong>
           </p>
-          <p>{identity.demo ? 'Demo workspace' : 'Enterprise workspace'}</p>
+          <p>Role: {identity.role === 'admin' ? 'Admin' : 'User'}</p>
+          <p>Departments: {identity.departments.join(', ')}</p>
           <DialogActions>
             <Button onClick={logout}>
               <LogOut size={16} />

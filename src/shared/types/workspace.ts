@@ -1,11 +1,13 @@
 // The main data shapes (user, chat, document, approval) and the Workspace interface every backend must follow.
 import type { ChatResponse, MessageResponse, SearchCard } from '../api/generated/openapi'
 export type Capability = 'search' | 'documents' | 'approvals'
+export type Department = 'Finance' | 'Technology'
 export interface Identity {
+  role: 'admin' | 'user'
+  departments: Department[]
   scope: string
   name: string
   capabilities: Capability[]
-  demo: boolean
 }
 export interface Summary {
   id: string
@@ -55,7 +57,7 @@ export interface Workspace {
     signal: AbortSignal,
   ): Promise<ChatResponse>
   search(query: string, signal?: AbortSignal): Promise<SearchCard[]>
-  feedback(id: string, rating: 1 | -1, comment: string, messageId?: string): Promise<void>
+  feedback(id: string, rating: 1 | -1, comment: string): Promise<void>
   removeConversation?(id: string): Promise<void>
   documents?(signal?: AbortSignal): Promise<DocumentItem[]>
   document?(id: string, signal?: AbortSignal): Promise<DocumentItem>

@@ -113,7 +113,7 @@ function ChatView({ id }: { id: string }) {
           ) : conversation.isError ? (
             <ErrorState error={conversation.error} />
           ) : (
-            <MessageList id={id} messages={conversation.data.messages} demo={identity.demo} />
+            <MessageList id={id} messages={conversation.data.messages} />
           )}
           <div ref={bottom} />
         </section>

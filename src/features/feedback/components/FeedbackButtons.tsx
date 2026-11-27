@@ -7,28 +7,26 @@ import { Dialog, DialogActions } from '../../../shared/components/Dialog'
 import { ErrorState } from '../../../shared/components/ErrorState'
 import { Button } from '../../../shared/components/Button'
 
-export function FeedbackButtons({ id, messageId }: { id: string; messageId?: string }) {
-  const { api, identity } = useWorkspace()
+export function FeedbackButtons({ id }: { id: string }) {
+  const { api } = useWorkspace()
   const [rating, setRating] = useState<1 | -1 | null>(null)
   const [comment, setComment] = useState('')
   const mutation = useMutation({
-    mutationFn: (value: 1 | -1) => api.feedback(id, value, comment, messageId),
+    mutationFn: (value: 1 | -1) => api.feedback(id, value, comment),
     onSuccess: () => setRating(null),
   })
-  const label = identity.demo ? 'response' : 'conversation'
-  if (identity.demo && !messageId) return null
   return (
     <div className="mt-2.5 flex items-center gap-[7px] text-[0.84rem] text-muted">
       {mutation.isSuccess ? (
         <small role="status">Feedback saved</small>
       ) : (
         <>
-          <span>Rate this {label}</span>
+          <span>Rate this conversation</span>
           {([1, -1] as const).map((value) => (
             <button
               key={value}
               className="inline-flex p-[0.4rem] text-forest hover:brightness-96"
-              aria-label={(value === 1 ? 'Helpful' : 'Not helpful') + ' ' + label}
+              aria-label={(value === 1 ? 'Helpful' : 'Not helpful') + ' conversation'}
               onClick={() => setRating(value)}
             >
               {value === 1 ? <ThumbsUp size={15} /> : <ThumbsDown size={15} />}
@@ -38,7 +36,7 @@ export function FeedbackButtons({ id, messageId }: { id: string; messageId?: str
       )}
       {rating && (
         <Dialog
-          title={'Rate this ' + label}
+          title="Rate this conversation"
           onClose={() => {
             if (!mutation.isPending) setRating(null)
           }}

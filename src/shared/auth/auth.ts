@@ -1,13 +1,11 @@
-// Firebase sign-in: starts the login redirect, finishes it when the user comes back, and signs out.
-import type { Identity } from '../types/workspace'
-export const config = {
+import type { Department, Identity } from '../types/workspace'
+
+const config = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
   authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
   projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
 }
-export const loginConfigured = Boolean(
-  config.apiKey && config.authDomain && config.projectId && import.meta.env.VITE_IDENTITY_PROVIDER,
-)
+export const loginConfigured = Boolean(config.apiKey && config.authDomain && config.projectId)
 export function safeReturn(path: string | null) {
   return path && /^\/(chat|search|documents|approvals|history)(\/[\w.-]+)?$/.test(path)
     ? path
@@ -18,54 +16,66 @@ async function initialize() {
     import('@firebase/app'),
     import('@firebase/auth'),
   ])
-  const auth = sdk.initializeAuth(initializeApp(config), {
-    persistence: sdk.inMemoryPersistence,
-    popupRedirectResolver: sdk.browserPopupRedirectResolver,
-  })
-  if (import.meta.env.VITE_IDENTITY_TENANT) auth.tenantId = import.meta.env.VITE_IDENTITY_TENANT
+  const auth = sdk.initializeAuth(initializeApp(config), { persistence: sdk.inMemoryPersistence })
   return { auth, sdk }
 }
 let initialization: ReturnType<typeof initialize> | undefined
-const getAuth = () => (initialization ??= initialize())
-const targetKey = 'nexus.signin.destination'
-export async function startLogin(returnTo: string) {
-  if (!loginConfigured) throw Error('Identity configuration required')
-  const { auth, sdk } = await getAuth()
-  const providerId = import.meta.env.VITE_IDENTITY_PROVIDER
-  const provider =
-    providerId === 'google.com'
-      ? new sdk.GoogleAuthProvider()
-      : providerId.startsWith('saml.')
-        ? new sdk.SAMLAuthProvider(providerId)
-        : new sdk.OAuthProvider(providerId)
-  sessionStorage.setItem(targetKey, safeReturn(returnTo))
-  // A popup keeps sign-in working on plain http://localhost (redirect needs https).
-  await sdk.signInWithPopup(auth, provider)
-  return finishLogin()
+export interface Credentials {
+  email: string
+  password: string
+  signup: boolean
+  departments: Department[]
 }
-export async function finishLogin() {
-  const { auth, sdk } = await getAuth()
-  const result = await sdk.getRedirectResult(auth)
-  const user = result?.user || auth.currentUser
-  if (!user) throw Error('Sign-in was not completed')
+export class MissingDepartments extends Error {}
+export async function startLogin(input: Credentials) {
+  const { auth, sdk } = await (initialization ??= initialize())
+  const authenticate = input.signup
+    ? sdk.createUserWithEmailAndPassword
+    : sdk.signInWithEmailAndPassword
+  const { user } = await authenticate(auth, input.email.trim(), input.password)
   const token = await user.getIdTokenResult()
-  const tenant = token.claims.tenant_id || user.tenantId
-  if (typeof tenant !== 'string' || !tenant) {
-    await sdk.signOut(auth)
-    throw Error('Workspace identity is missing')
+  const url =
+    'https://firestore.googleapis.com/v1/projects/' +
+    config.projectId +
+    '/databases/(default)/documents/workspaceProfiles/' +
+    encodeURIComponent(user.uid)
+  const headers = { Authorization: 'Bearer ' + token.token, 'Content-Type': 'application/json' }
+  const response = await fetch(url, { headers })
+  let departments: Department[]
+  if (response.status === 404) {
+    if (!input.departments.length) throw new MissingDepartments()
+    const saved = await fetch(url + '?currentDocument.exists=false', {
+      method: 'PATCH',
+      headers,
+      body: JSON.stringify({
+        fields: {
+          departments: {
+            arrayValue: { values: input.departments.map((stringValue) => ({ stringValue })) },
+          },
+        },
+      }),
+    })
+    if (!saved.ok) throw Error('Profile save failed')
+    departments = input.departments
+  } else {
+    if (!response.ok) throw Error('Profile unavailable')
+    const profile = await response.json()
+    const values = profile.fields?.departments?.arrayValue?.values
+    departments = (['Finance', 'Technology'] as const).filter(
+      (d) => Array.isArray(values) && values.some((item) => item?.stringValue === d),
+    )
+    if (!departments.length) throw Error('Invalid profile')
   }
   const identity: Identity = {
-    scope: JSON.stringify([config.projectId, tenant, user.uid]),
-    name: user.displayName || 'Workspace member',
-    demo: false,
+    scope: JSON.stringify([config.projectId, user.uid]),
+    name: user.displayName || user.email || 'Workspace member',
+    role: token.claims.role === 'admin' ? 'admin' : 'user',
+    departments,
     capabilities: import.meta.env.VITE_ENABLE_SEARCH === 'true' ? ['search'] : [],
   }
-  const returnTo = safeReturn(sessionStorage.getItem(targetKey))
-  sessionStorage.removeItem(targetKey)
-  return { identity, token: token.token, expires: Date.parse(token.expirationTime), returnTo }
+  return { identity, token: token.token, expires: Date.parse(token.expirationTime) }
 }
 export async function endLogin() {
-  sessionStorage.removeItem(targetKey)
   if (initialization) {
     const { auth, sdk } = await initialization
     await sdk.signOut(auth)

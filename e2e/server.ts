@@ -7,7 +7,12 @@ export default async function setup() {
   const outDir = await mkdtemp(join(tmpdir(), 'nexus-e2e-'))
   try {
     await build({
-      define: { 'import.meta.env.VITE_WORKSPACE_MODE': JSON.stringify('demo') },
+      define: {
+        'import.meta.env.VITE_FIREBASE_API_KEY': JSON.stringify('test-key'),
+        'import.meta.env.VITE_FIREBASE_PROJECT_ID': JSON.stringify('test-project'),
+        'import.meta.env.VITE_FIREBASE_AUTH_DOMAIN': JSON.stringify('test-project.firebaseapp.com'),
+        'import.meta.env.VITE_ENABLE_FEEDBACK': JSON.stringify('true'),
+      },
       build: { outDir, emptyOutDir: false },
       logLevel: 'error',
     })

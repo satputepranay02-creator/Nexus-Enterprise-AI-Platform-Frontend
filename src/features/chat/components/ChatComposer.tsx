@@ -101,9 +101,8 @@ export function ChatComposer({
       {knowledge && (
         <Dialog title="Workspace knowledge" onClose={() => setKnowledge(false)}>
           <p>
-            {identity.demo
-              ? 'The demo workspace includes sample policy, product, onboarding, and security documents.'
-              : 'Nexus uses sources made available by your organization. Answers can include citations to the documents used.'}
+            Nexus uses sources made available by your organization. Answers can include citations to
+            the documents used.
           </p>
           {can(identity, 'documents') && (
             <Link className={buttonClass('primary')} to="/documents">

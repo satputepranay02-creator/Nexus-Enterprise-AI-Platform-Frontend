@@ -22,14 +22,10 @@ jobs:
       GCP_PROJECT: ${{ vars.GCP_PROJECT }}
       REGION: ${{ vars.REGION }}
       SERVICE: ${{ vars.SERVICE }}
-      FIREBASE_AUTH_HOST: ${{ vars.FIREBASE_AUTH_HOST }}
       BACKEND_ORIGIN: ${{ vars.BACKEND_ORIGIN || 'http://127.0.0.1:8000' }}
-      VITE_WORKSPACE_MODE: live
       VITE_FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID }}
       VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY }}
       VITE_FIREBASE_AUTH_DOMAIN: ${{ vars.VITE_FIREBASE_AUTH_DOMAIN }}
-      VITE_IDENTITY_PROVIDER: ${{ vars.VITE_IDENTITY_PROVIDER }}
-      VITE_IDENTITY_TENANT: ${{ vars.VITE_IDENTITY_TENANT }}
       VITE_ENABLE_SEARCH: ${{ vars.VITE_ENABLE_SEARCH }}
       VITE_ENABLE_FEEDBACK: ${{ vars.VITE_ENABLE_FEEDBACK }}
       OPENAPI_URL: ${{ vars.OPENAPI_URL }}
@@ -41,9 +37,8 @@ jobs:
           cache: npm
       - name: Validate release settings
         run: |
-          : "${VITE_FIREBASE_API_KEY:?}" "${VITE_FIREBASE_PROJECT_ID:?}" "${VITE_FIREBASE_AUTH_DOMAIN:?}" "${VITE_IDENTITY_PROVIDER:?}"
-          : "${OPENAPI_URL:?}" "${IMAGE_REPOSITORY:?}" "${REGION:?}" "${GCP_PROJECT:?}" "${SERVICE:?}" "${FIREBASE_AUTH_HOST:?}"
-          [[ "$FIREBASE_AUTH_HOST" =~ ^[a-z0-9-]+\.firebaseapp\.com$ ]]
+          : "${VITE_FIREBASE_API_KEY:?}" "${VITE_FIREBASE_PROJECT_ID:?}" "${VITE_FIREBASE_AUTH_DOMAIN:?}"
+          : "${OPENAPI_URL:?}" "${IMAGE_REPOSITORY:?}" "${REGION:?}" "${GCP_PROJECT:?}" "${SERVICE:?}"
           [[ "$BACKEND_ORIGIN" == 'http://127.0.0.1:8000' || "$BACKEND_ORIGIN" =~ ^https://[a-zA-Z0-9.-]+(:[0-9]+)?$ ]]
       - run: npm ci
       - run: npm audit --omit=dev --audit-level=high
@@ -63,9 +58,9 @@ jobs:
           image="$IMAGE_REPOSITORY:$GITHUB_SHA"
           gcloud auth configure-docker "${IMAGE_REPOSITORY%%/*}" --quiet
           docker build -t "$image" \
-            --build-arg VITE_WORKSPACE_MODE --build-arg VITE_FIREBASE_PROJECT_ID --build-arg VITE_FIREBASE_API_KEY \
-            --build-arg VITE_FIREBASE_AUTH_DOMAIN --build-arg VITE_IDENTITY_PROVIDER --build-arg VITE_IDENTITY_TENANT \
+            --build-arg VITE_FIREBASE_PROJECT_ID --build-arg VITE_FIREBASE_API_KEY \
+            --build-arg VITE_FIREBASE_AUTH_DOMAIN \
             --build-arg VITE_ENABLE_SEARCH --build-arg VITE_ENABLE_FEEDBACK .
           docker push "$image"
-          gcloud run deploy "$SERVICE" --image "$image" --project "$GCP_PROJECT" --region "$REGION" --update-env-vars "FIREBASE_AUTH_HOST=$FIREBASE_AUTH_HOST,BACKEND_ORIGIN=$BACKEND_ORIGIN" --no-traffic --tag candidate --quiet
+          gcloud run deploy "$SERVICE" --image "$image" --project "$GCP_PROJECT" --region "$REGION" --update-env-vars "BACKEND_ORIGIN=$BACKEND_ORIGIN" --no-traffic --tag candidate --quiet
           gcloud run services describe "$SERVICE" --project "$GCP_PROJECT" --region "$REGION" --format='table(status.traffic.tag,status.traffic.url,status.latestReadyRevisionName)'

@@ -103,13 +103,10 @@ export function ChatProvider({ children }: { children: ReactNode }) {
       // On a real server, a cancel, network error or 5xx means we can't know
       // whether the message was saved.
       const deliveryUnknown =
-        !identity.demo &&
-        (thisRequest.signal.aborted || !(error instanceof ApiError) || error.status >= 500)
+        thisRequest.signal.aborted || !(error instanceof ApiError) || error.status >= 500
       const message = deliveryUnknown
         ? 'Delivery is unconfirmed. Check the conversation before starting another turn.'
-        : thisRequest.signal.aborted
-          ? 'Request cancelled. Your draft is ready.'
-          : problem(error)
+        : problem(error)
       setFailures((prev) => ({
         ...prev,
         [id]: { text, key: retryKey, error: message, uncertain: deliveryUnknown },

@@ -5,7 +5,6 @@ import { useWorkspace } from '../../../shared/auth/session'
 import { can } from '../../../shared/auth/permissions'
 import { when } from '../../../shared/lib/dates'
 import type { Message } from '../../../shared/types/workspace'
-import { FeedbackButtons } from '../../feedback'
 import { CitationList } from './CitationList'
 
 export function Bubble({
@@ -35,7 +34,7 @@ export function Bubble({
   )
 }
 
-export function MessageBubble({ message, id }: { message: Message; id: string }) {
+export function MessageBubble({ message }: { message: Message }) {
   const { identity } = useWorkspace()
   const assistant = message.role === 'assistant'
   return (
@@ -55,7 +54,6 @@ export function MessageBubble({ message, id }: { message: Message; id: string })
       {!!message.citations?.length && (
         <CitationList citations={message.citations} canOpen={can(identity, 'documents')} />
       )}
-      {assistant && identity.demo && <FeedbackButtons id={id} messageId={message.id} />}
     </Bubble>
   )
 }

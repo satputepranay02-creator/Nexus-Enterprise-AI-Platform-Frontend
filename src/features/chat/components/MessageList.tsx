@@ -3,22 +3,13 @@ import type { Message } from '../../../shared/types/workspace'
 import { FeedbackButtons } from '../../feedback'
 import { MessageBubble } from './MessageBubble'
 
-export function MessageList({
-  id,
-  messages,
-  demo,
-}: {
-  id: string
-  messages: Message[]
-  demo: boolean
-}) {
+export function MessageList({ id, messages }: { id: string; messages: Message[] }) {
   return (
     <div className="grid gap-4" role="log" aria-label="Conversation messages">
       {messages.map((message, index) => (
-        <MessageBubble key={message.id || message.created_at + index} message={message} id={id} />
+        <MessageBubble key={message.id || message.created_at + index} message={message} />
       ))}
-      {!demo &&
-        import.meta.env.VITE_ENABLE_FEEDBACK === 'true' &&
+      {import.meta.env.VITE_ENABLE_FEEDBACK === 'true' &&
         messages.some((message) => message.role === 'assistant') && <FeedbackButtons id={id} />}
     </div>
   )

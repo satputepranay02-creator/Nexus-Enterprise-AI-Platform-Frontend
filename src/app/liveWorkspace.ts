@@ -19,9 +19,6 @@ import {
 } from '../features/documents/api/documents.api'
 import { decideApproval, getApproval, listApprovals } from '../features/approvals/api/approvals.api'
 
-// Pages never call fetch() directly. They call functions on this object (api.send,
-// api.documents, ...). demoWorkspace.ts has the same functions with fake data, so
-// the same pages work in both modes.
 // `signal` lets React Query cancel a request when the page no longer needs it.
 export function liveWorkspace(token: string, expired: () => void): Workspace {
   // Chats visited during this sign-in. Used only until GET /conversations exists.

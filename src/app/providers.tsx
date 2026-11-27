@@ -24,8 +24,6 @@ const queryClient = new QueryClient({
     mutations: { retry: false },
   },
 })
-// Loads the demo code only when demo mode is used, so it isn't in the live app download.
-const demoWorkspace = () => import('./demoWorkspace').then((demoModule) => demoModule.createDemo())
 
 class Boundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
@@ -52,9 +50,7 @@ export function Providers({ children }: { children: ReactNode }) {
     <Boundary>
       <QueryClientProvider client={queryClient}>
         <BrowserRouter>
-          <AuthProvider live={liveWorkspace} demo={demoWorkspace}>
-            {children}
-          </AuthProvider>
+          <AuthProvider live={liveWorkspace}>{children}</AuthProvider>
         </BrowserRouter>
       </QueryClientProvider>
     </Boundary>

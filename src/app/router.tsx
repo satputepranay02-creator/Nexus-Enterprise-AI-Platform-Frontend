@@ -2,10 +2,9 @@
 import type { ReactNode } from 'react'
 import { Link, Navigate, Route, Routes } from 'react-router-dom'
 import type { Capability } from '../shared/types/workspace'
-import { useAuth, useWorkspace } from '../shared/auth/session'
+import { useWorkspace } from '../shared/auth/session'
 import { RequireAuth, RequireCapability } from '../shared/auth/RequireAuth'
 import { LoginPage } from '../shared/auth/LoginPage'
-import { LoadingState } from '../shared/components/LoadingState'
 import { Page, PageTitle } from '../shared/components/Page'
 import { buttonClass } from '../shared/components/Button'
 import { ChatProvider } from '../features/chat/ChatProvider'
@@ -49,21 +48,13 @@ function Missing() {
     </Page>
   )
 }
-function Callback() {
-  const { loading, session } = useAuth()
-  return loading ? (
-    <LoadingState text="Completing sign-in…" />
-  ) : (
-    <Navigate to={session ? '/chat' : '/login'} replace />
-  )
-}
 
 export function AppRouter() {
   return (
     <Routes>
       <Route element={<AuthLayout />}>
         <Route path="/login" element={<LoginPage />} />
-        <Route path="/auth/callback" element={<Callback />} />
+        <Route path="/signup" element={<LoginPage key="signup" signup />} />
       </Route>
       <Route
         element={
