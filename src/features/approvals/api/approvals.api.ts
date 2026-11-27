@@ -11,7 +11,7 @@ const approval = z.object({
   target: z.string(),
   requested_by: z.string(),
   reason: z.string(),
-  arguments: z.record(z.unknown()),
+  arguments: z.record(z.string(), z.unknown()),
   arguments_fingerprint: z.string(),
   expires_at: z.string(),
   status: z.enum(['pending', 'approved', 'rejected', 'expired']),
