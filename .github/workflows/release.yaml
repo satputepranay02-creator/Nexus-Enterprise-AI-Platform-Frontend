@@ -62,7 +62,10 @@ jobs:
         run: |
           image="$IMAGE_REPOSITORY:$GITHUB_SHA"
           gcloud auth configure-docker "${IMAGE_REPOSITORY%%/*}" --quiet
-          docker build -t "$image" .
+          docker build -t "$image" \
+            --build-arg VITE_WORKSPACE_MODE --build-arg VITE_FIREBASE_PROJECT_ID --build-arg VITE_FIREBASE_API_KEY \
+            --build-arg VITE_FIREBASE_AUTH_DOMAIN --build-arg VITE_IDENTITY_PROVIDER --build-arg VITE_IDENTITY_TENANT \
+            --build-arg VITE_ENABLE_SEARCH --build-arg VITE_ENABLE_FEEDBACK .
           docker push "$image"
           gcloud run deploy "$SERVICE" --image "$image" --project "$GCP_PROJECT" --region "$REGION" --update-env-vars "FIREBASE_AUTH_HOST=$FIREBASE_AUTH_HOST,BACKEND_ORIGIN=$BACKEND_ORIGIN" --no-traffic --tag candidate --quiet
           gcloud run services describe "$SERVICE" --project "$GCP_PROJECT" --region "$REGION" --format='table(status.traffic.tag,status.traffic.url,status.latestReadyRevisionName)'

@@ -39,13 +39,9 @@ export async function startLogin(returnTo: string) {
         ? new sdk.SAMLAuthProvider(providerId)
         : new sdk.OAuthProvider(providerId)
   sessionStorage.setItem(targetKey, safeReturn(returnTo))
-  window.history.replaceState(null, '', '/auth/callback')
-  try {
-    await sdk.signInWithRedirect(auth, provider)
-  } catch (error) {
-    window.history.replaceState(null, '', '/login')
-    throw error
-  }
+  // A popup keeps sign-in working on plain http://localhost (redirect needs https).
+  await sdk.signInWithPopup(auth, provider)
+  return finishLogin()
 }
 export async function finishLogin() {
   const { auth, sdk } = await getAuth()

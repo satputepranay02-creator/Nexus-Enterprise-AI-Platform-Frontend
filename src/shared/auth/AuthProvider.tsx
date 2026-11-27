@@ -100,8 +100,8 @@ export function AuthProvider({
       window.removeEventListener('focus', check)
     }
   }, [session, expire])
-  // Called by the Sign in button. Demo mode signs in right away; real mode redirects
-  // to the login provider, which later returns to /auth/callback (handled above).
+  // Called by the Sign in button. Demo mode signs in right away; real mode opens the
+  // login provider in a popup and finishes sign-in when it closes.
   async function login(path: string) {
     setError('')
     setLoading(true)
@@ -120,7 +120,14 @@ export function AuthProvider({
           api,
         })
         navigate(path, { replace: true })
-      } else await startLogin(path)
+      } else {
+        const result = await startLogin(path)
+        const api = live(result.token, expire)
+        const identity = await withCapabilities(result.identity, api)
+        cache.clear()
+        setSession({ identity, api, expires: result.expires })
+        navigate(result.returnTo, { replace: true })
+      }
     } catch {
       setError(
         'Your identity provider could not complete sign-in. Check the deployment configuration and try again.',
